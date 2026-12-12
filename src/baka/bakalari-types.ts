@@ -11,14 +11,21 @@
  */
 
 export type ChangeType =
-  | 'RoomChanged'
-  | 'Substitution'
-  | 'Canceled'
-  | 'Added'
-  | 'Removed'
-  | string; // API má i další, méně časté typy; necháváme otevřené pro neznámé hodnoty.
+    | "RoomChanged"
+    | "Substitution"
+    | "Canceled"
+    | "Added"
+    | "Removed"
+    | (string & {});
 
-export type DayType = 'WorkDay' | 'DirectorDay' | 'Celebration' | 'Holiday' | string;
+export type DayType =
+    | "WorkDay"
+    | "Weekend"
+    | "Celebration"
+    | "Holiday"
+    | "DirectorDay"
+    | "Undefined"
+    | (string & {});
 
 export interface BakaHour {
   Id: number;
@@ -52,7 +59,7 @@ export interface BakaHomework {
   [key: string]: unknown;
 }
 
-export type LessonRelease = 'NoChange' | string;
+export type LessonRelease = "NoChange" | (string & {});
 
 export interface BakaAtom {
   HourId: number;

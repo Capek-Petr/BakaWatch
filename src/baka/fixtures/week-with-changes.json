@@ -1,1262 +1,1134 @@
 {
-  "Hours": [
-    {
-      "Id": 3,
-      "Caption": "1",
-      "BeginTime": "8:00",
-      "EndTime": "8:45",
-      "Start": 480,
-      "Duration": 45
-    },
-    {
-      "Id": 4,
-      "Caption": "2",
-      "BeginTime": "8:55",
-      "EndTime": "9:40",
-      "Start": 535,
-      "Duration": 45
-    },
-    {
-      "Id": 5,
-      "Caption": "3",
-      "BeginTime": "10:00",
-      "EndTime": "10:45",
-      "Start": 600,
-      "Duration": 45
-    },
-    {
-      "Id": 6,
-      "Caption": "4",
-      "BeginTime": "10:55",
-      "EndTime": "11:40",
-      "Start": 655,
-      "Duration": 45
-    },
-    {
-      "Id": 7,
-      "Caption": "5",
-      "BeginTime": "11:50",
-      "EndTime": "12:35",
-      "Start": 710,
-      "Duration": 45
-    },
-    {
-      "Id": 8,
-      "Caption": "6a",
-      "BeginTime": "12:45",
-      "EndTime": "13:30",
-      "Start": 765,
-      "Duration": 45
-    },
-    {
-      "Id": 9,
-      "Caption": "6b",
-      "BeginTime": "13:15",
-      "EndTime": "14:00",
-      "Start": 795,
-      "Duration": 45
-    },
-    {
-      "Id": 10,
-      "Caption": "7",
-      "BeginTime": "14:10",
-      "EndTime": "14:55",
-      "Start": 850,
-      "Duration": 45
-    },
-    {
-      "Id": 11,
-      "Caption": "8",
-      "BeginTime": "15:00",
-      "EndTime": "15:45",
-      "Start": 900,
-      "Duration": 45
-    },
-    {
-      "Id": 12,
-      "Caption": "9",
-      "BeginTime": "15:50",
-      "EndTime": "16:35",
-      "Start": 950,
-      "Duration": 45
-    }
-  ],
-  "Days": [
-    {
-      "Atoms": [
+    "Hours": [
         {
-          "HourId": 3,
-          "Start": 480,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "21",
-          "TeacherId": "T2",
-          "RoomId": "30",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": {
-            "ChangeSubject": null,
-            "Day": "2026-10-19T00:00:00+02:00",
-            "Hours": "1. hod",
-            "ChangeType": "RoomChanged",
-            "ChangeDisplayType": "OriginalTeacher",
-            "Description": "Změna místnosti: u1b",
-            "Time": "8:00 - 8:45",
-            "TypeAbbrev": null,
-            "TypeName": null,
-            "AtomType": "Hour",
-            "ChangeLessonInfo": null,
-            "BeginTime": null,
-            "EndTime": null,
+            "Id": 3,
+            "Caption": "1",
+            "BeginTime": "8:00",
+            "EndTime": "8:45",
             "Start": 480,
             "Duration": 45
-          },
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": ".NET Maui - Rozložení (Grid, FlexLayout, StackLayout, AbsoluteLayout)",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
         },
         {
-          "HourId": 4,
-          "Start": 535,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "21",
-          "TeacherId": "T2",
-          "RoomId": "0I",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": {
-            "ChangeSubject": null,
-            "Day": "2026-10-19T00:00:00+02:00",
-            "Hours": "2. hod",
-            "ChangeType": "RoomChanged",
-            "ChangeDisplayType": "OriginalTeacher",
-            "Description": "Změna místnosti: u1e",
-            "Time": "8:55 - 9:40",
-            "TypeAbbrev": null,
-            "TypeName": null,
-            "AtomType": "Hour",
-            "ChangeLessonInfo": null,
-            "BeginTime": null,
-            "EndTime": null,
+            "Id": 4,
+            "Caption": "2",
+            "BeginTime": "8:55",
+            "EndTime": "9:40",
             "Start": 535,
             "Duration": 45
-          },
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": ".NET Maui - Rozložení (Grid, FlexLayout, StackLayout, AbsoluteLayout)",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
         },
         {
-          "HourId": 5,
-          "Start": 600,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": "10",
-          "TeacherId": "T1",
-          "RoomId": "G4",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "Posloupnosti - úvod",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
+            "Id": 5,
+            "Caption": "3",
+            "BeginTime": "10:00",
+            "EndTime": "10:45",
+            "Start": 600,
+            "Duration": 45
         },
         {
-          "HourId": 6,
-          "Start": 655,
-          "Duration": 45,
-          "GroupIds": [
-            "UU"
-          ],
-          "SubjectId": "10",
-          "TeacherId": "T1",
-          "RoomId": "G4",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": {
-            "ChangeSubject": null,
-            "Day": "2026-10-19T00:00:00+02:00",
-            "Hours": "4. hod",
-            "ChangeType": "Substitution",
-            "ChangeDisplayType": "OriginalTeacher",
-            "Description": "Spojeno s 4.D(D2): MAT, Učitel 1, fyz1",
-            "Time": "10:55 - 11:40",
-            "TypeAbbrev": null,
-            "TypeName": null,
-            "AtomType": "Hour",
-            "ChangeLessonInfo": null,
-            "BeginTime": null,
-            "EndTime": null,
+            "Id": 6,
+            "Caption": "4",
+            "BeginTime": "10:55",
+            "EndTime": "11:40",
             "Start": 655,
             "Duration": 45
-          },
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "Opakování lineární funkce",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
         },
         {
-          "HourId": 7,
-          "Start": 710,
-          "Duration": 45,
-          "GroupIds": [
-            "UU"
-          ],
-          "SubjectId": "10",
-          "TeacherId": "T1",
-          "RoomId": "G4",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "opakování",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
+            "Id": 7,
+            "Caption": "5",
+            "BeginTime": "11:50",
+            "EndTime": "12:35",
+            "Start": 710,
+            "Duration": 45
         },
         {
-          "HourId": 8,
-          "Start": 765,
-          "Duration": 45,
-          "GroupIds": [],
-          "SubjectId": null,
-          "TeacherId": null,
-          "RoomId": null,
-          "IsLastRoomLesson": false,
-          "CycleIds": [],
-          "Change": {
-            "ChangeSubject": null,
-            "Day": "2026-10-19T00:00:00+02:00",
-            "Hours": "6a. hod",
-            "ChangeType": "Canceled",
-            "ChangeDisplayType": "OriginalTeacher",
-            "Description": "Zrušeno",
-            "Time": "12:45 - 13:30",
-            "TypeAbbrev": null,
-            "TypeName": null,
-            "AtomType": "Hour",
-            "ChangeLessonInfo": null,
-            "BeginTime": null,
-            "EndTime": null,
+            "Id": 8,
+            "Caption": "6a",
+            "BeginTime": "12:45",
+            "EndTime": "13:30",
             "Start": 765,
             "Duration": 45
-          },
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": null,
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
         },
         {
-          "HourId": 10,
-          "Start": 850,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "0U",
-          "TeacherId": "T2",
-          "RoomId": "5H",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "Úvod - rozdíly, neměnnost, čisté funkce",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 12,
-          "Start": 950,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": "NP",
-          "TeacherId": "T3",
-          "RoomId": "G4",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "1. Podnikání a tržní ekonomika",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "Písemná práce, \r\npeníze a budoucnost",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        }
-      ],
-      "AssistanceAtoms": [],
-      "DayOfWeek": 1,
-      "Date": "2026-10-19T00:00:00+02:00",
-      "DayDescription": "",
-      "DayType": "WorkDay"
-    },
-    {
-      "Atoms": [
-        {
-          "HourId": 3,
-          "Start": 480,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": "10",
-          "TeacherId": "T1",
-          "RoomId": "G4",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "Posloupnosti - zadání",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 4,
-          "Start": 535,
-          "Duration": 45,
-          "GroupIds": [
-            "UU"
-          ],
-          "SubjectId": " 4",
-          "TeacherId": "T4",
-          "RoomId": "0R",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "B2-C1 language elements",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 5,
-          "Start": 600,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "0R",
-          "TeacherId": "T5",
-          "RoomId": "U2",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "Souborové systémy",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 6,
-          "Start": 655,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "0R",
-          "TeacherId": "T5",
-          "RoomId": "U2",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "Souborové systémy",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 10,
-          "Start": 850,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "0T",
-          "TeacherId": "T5",
-          "RoomId": "U2",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "VLANy",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        }
-      ],
-      "AssistanceAtoms": [],
-      "DayOfWeek": 2,
-      "Date": "2026-10-20T00:00:00+02:00",
-      "DayDescription": "",
-      "DayType": "WorkDay"
-    },
-    {
-      "Atoms": [
-        {
-          "HourId": 3,
-          "Start": 480,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": "10",
-          "TeacherId": "T1",
-          "RoomId": "G4",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "Aritmetická posloupnost",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 4,
-          "Start": 535,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "0U",
-          "TeacherId": "T2",
-          "RoomId": "3Z",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "Úvod - rozdíly, neměnnost, čisté funkce",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 5,
-          "Start": 600,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "0U",
-          "TeacherId": "T2",
-          "RoomId": "3Z",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "Úvod - rozdíly, neměnnost, čisté funkce",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 7,
-          "Start": 710,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "20",
-          "TeacherId": "T6",
-          "RoomId": "IP",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "Analytický diagram",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 9,
-          "Start": 795,
-          "Duration": 45,
-          "GroupIds": [
-            "UU"
-          ],
-          "SubjectId": " 4",
-          "TeacherId": "T4",
-          "RoomId": "0R",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "B2- C1 writing - an informal e-mail",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 10,
-          "Start": 850,
-          "Duration": 45,
-          "GroupIds": [
-            "UU"
-          ],
-          "SubjectId": " 4",
-          "TeacherId": "T4",
-          "RoomId": "0R",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "B2-C1 language elements - practice",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        }
-      ],
-      "AssistanceAtoms": [],
-      "DayOfWeek": 3,
-      "Date": "2026-10-21T00:00:00+02:00",
-      "DayDescription": "",
-      "DayType": "WorkDay"
-    },
-    {
-      "Atoms": [
-        {
-          "HourId": 3,
-          "Start": 480,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": "SUBPRE",
-          "TeacherId": "T1",
-          "RoomId": "SR",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": {
-            "ChangeSubject": null,
-            "Day": "2026-10-22T00:00:00+02:00",
-            "Hours": "1. hod",
-            "ChangeType": "Added",
-            "ChangeDisplayType": "OriginalTeacher",
-            "Description": "Přidáno do rozvrhu: , Učitel 1, u3b",
-            "Time": "8:00 - 8:45",
-            "TypeAbbrev": null,
-            "TypeName": null,
-            "AtomType": "Hour",
-            "ChangeLessonInfo": null,
-            "BeginTime": null,
-            "EndTime": null,
-            "Start": 480,
+            "Id": 9,
+            "Caption": "6b",
+            "BeginTime": "13:15",
+            "EndTime": "14:00",
+            "Start": 795,
             "Duration": 45
-          },
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
         },
         {
-          "HourId": 4,
-          "Start": 535,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": "SUBPRE",
-          "TeacherId": "T1",
-          "RoomId": "SR",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": {
-            "ChangeSubject": null,
-            "Day": "2026-10-22T00:00:00+02:00",
-            "Hours": "2. hod",
-            "ChangeType": "Added",
-            "ChangeDisplayType": "OriginalTeacher",
-            "Description": "Přidáno do rozvrhu: , Učitel 1, u3b",
-            "Time": "8:55 - 9:40",
-            "TypeAbbrev": null,
-            "TypeName": null,
-            "AtomType": "Hour",
-            "ChangeLessonInfo": null,
-            "BeginTime": null,
-            "EndTime": null,
-            "Start": 535,
+            "Id": 10,
+            "Caption": "7",
+            "BeginTime": "14:10",
+            "EndTime": "14:55",
+            "Start": 850,
             "Duration": 45
-          },
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
         },
         {
-          "HourId": 5,
-          "Start": 600,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "20",
-          "TeacherId": "T6",
-          "RoomId": "01",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
+            "Id": 11,
+            "Caption": "8",
+            "BeginTime": "15:00",
+            "EndTime": "15:45",
+            "Start": 900,
+            "Duration": 45
         },
         {
-          "HourId": 6,
-          "Start": 655,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": " 8",
-          "TeacherId": "T8",
-          "RoomId": "CZ",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 7,
-          "Start": 710,
-          "Duration": 45,
-          "GroupIds": [
-            "UU"
-          ],
-          "SubjectId": "17",
-          "TeacherId": "T7",
-          "RoomId": "OG",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 8,
-          "Start": 765,
-          "Duration": 45,
-          "GroupIds": [
-            "UU"
-          ],
-          "SubjectId": "17",
-          "TeacherId": "T7",
-          "RoomId": "OG",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 12,
-          "Start": 950,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": " 8",
-          "TeacherId": "T8",
-          "RoomId": "CZ",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
+            "Id": 12,
+            "Caption": "9",
+            "BeginTime": "15:50",
+            "EndTime": "16:35",
+            "Start": 950,
+            "Duration": 45
         }
-      ],
-      "AssistanceAtoms": [],
-      "DayOfWeek": 4,
-      "Date": "2026-10-22T00:00:00+02:00",
-      "DayDescription": "",
-      "DayType": "WorkDay"
-    },
-    {
-      "Atoms": [
+    ],
+    "Days": [
         {
-          "HourId": 3,
-          "Start": 480,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "0V",
-          "TeacherId": "T11",
-          "RoomId": "ZY",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
+            "Atoms": [
+                {
+                    "HourId": 3,
+                    "Start": 480,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "21",
+                    "TeacherId": "T2",
+                    "RoomId": "30",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": {
+                        "ChangeSubject": null,
+                        "Day": "2026-10-19T00:00:00+02:00",
+                        "Hours": "1. hod",
+                        "ChangeType": "RoomChanged",
+                        "ChangeDisplayType": "OriginalTeacher",
+                        "Description": "Změna místnosti: u1b",
+                        "Time": "8:00 - 8:45",
+                        "TypeAbbrev": null,
+                        "TypeName": null,
+                        "AtomType": "Hour",
+                        "ChangeLessonInfo": null,
+                        "BeginTime": null,
+                        "EndTime": null,
+                        "Start": 480,
+                        "Duration": 45
+                    },
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": ".NET Maui - Rozložení (Grid, FlexLayout, StackLayout, AbsoluteLayout)",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 4,
+                    "Start": 535,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "21",
+                    "TeacherId": "T2",
+                    "RoomId": "0I",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": {
+                        "ChangeSubject": null,
+                        "Day": "2026-10-19T00:00:00+02:00",
+                        "Hours": "2. hod",
+                        "ChangeType": "RoomChanged",
+                        "ChangeDisplayType": "OriginalTeacher",
+                        "Description": "Změna místnosti: u1e",
+                        "Time": "8:55 - 9:40",
+                        "TypeAbbrev": null,
+                        "TypeName": null,
+                        "AtomType": "Hour",
+                        "ChangeLessonInfo": null,
+                        "BeginTime": null,
+                        "EndTime": null,
+                        "Start": 535,
+                        "Duration": 45
+                    },
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": ".NET Maui - Rozložení (Grid, FlexLayout, StackLayout, AbsoluteLayout)",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 5,
+                    "Start": 600,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": "10",
+                    "TeacherId": "T1",
+                    "RoomId": "G4",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "Posloupnosti - úvod",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 6,
+                    "Start": 655,
+                    "Duration": 45,
+                    "GroupIds": ["UU"],
+                    "SubjectId": "10",
+                    "TeacherId": "T1",
+                    "RoomId": "G4",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": {
+                        "ChangeSubject": null,
+                        "Day": "2026-10-19T00:00:00+02:00",
+                        "Hours": "4. hod",
+                        "ChangeType": "Substitution",
+                        "ChangeDisplayType": "OriginalTeacher",
+                        "Description": "Spojeno s 4.D(D2): MAT, Učitel 1, fyz1",
+                        "Time": "10:55 - 11:40",
+                        "TypeAbbrev": null,
+                        "TypeName": null,
+                        "AtomType": "Hour",
+                        "ChangeLessonInfo": null,
+                        "BeginTime": null,
+                        "EndTime": null,
+                        "Start": 655,
+                        "Duration": 45
+                    },
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "Opakování lineární funkce",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 7,
+                    "Start": 710,
+                    "Duration": 45,
+                    "GroupIds": ["UU"],
+                    "SubjectId": "10",
+                    "TeacherId": "T1",
+                    "RoomId": "G4",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "opakování",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 8,
+                    "Start": 765,
+                    "Duration": 45,
+                    "GroupIds": [],
+                    "SubjectId": null,
+                    "TeacherId": null,
+                    "RoomId": null,
+                    "IsLastRoomLesson": false,
+                    "CycleIds": [],
+                    "Change": {
+                        "ChangeSubject": null,
+                        "Day": "2026-10-19T00:00:00+02:00",
+                        "Hours": "6a. hod",
+                        "ChangeType": "Canceled",
+                        "ChangeDisplayType": "OriginalTeacher",
+                        "Description": "Zrušeno",
+                        "Time": "12:45 - 13:30",
+                        "TypeAbbrev": null,
+                        "TypeName": null,
+                        "AtomType": "Hour",
+                        "ChangeLessonInfo": null,
+                        "BeginTime": null,
+                        "EndTime": null,
+                        "Start": 765,
+                        "Duration": 45
+                    },
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": null,
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 10,
+                    "Start": 850,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "0U",
+                    "TeacherId": "T2",
+                    "RoomId": "5H",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "Úvod - rozdíly, neměnnost, čisté funkce",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 12,
+                    "Start": 950,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": "NP",
+                    "TeacherId": "T3",
+                    "RoomId": "G4",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "1. Podnikání a tržní ekonomika",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "Písemná práce, \r\npeníze a budoucnost",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                }
+            ],
+            "AssistanceAtoms": [],
+            "DayOfWeek": 1,
+            "Date": "2026-10-19T00:00:00+02:00",
+            "DayDescription": "",
+            "DayType": "WorkDay"
         },
         {
-          "HourId": 4,
-          "Start": 535,
-          "Duration": 45,
-          "GroupIds": [
-            "Y9"
-          ],
-          "SubjectId": "0V",
-          "TeacherId": "T11",
-          "RoomId": "ZY",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
+            "Atoms": [
+                {
+                    "HourId": 3,
+                    "Start": 480,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": "10",
+                    "TeacherId": "T1",
+                    "RoomId": "G4",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "Posloupnosti - zadání",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 4,
+                    "Start": 535,
+                    "Duration": 45,
+                    "GroupIds": ["UU"],
+                    "SubjectId": " 4",
+                    "TeacherId": "T4",
+                    "RoomId": "0R",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "B2-C1 language elements",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 5,
+                    "Start": 600,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "0R",
+                    "TeacherId": "T5",
+                    "RoomId": "U2",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "Souborové systémy",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 6,
+                    "Start": 655,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "0R",
+                    "TeacherId": "T5",
+                    "RoomId": "U2",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "Souborové systémy",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 10,
+                    "Start": 850,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "0T",
+                    "TeacherId": "T5",
+                    "RoomId": "U2",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "VLANy",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                }
+            ],
+            "AssistanceAtoms": [],
+            "DayOfWeek": 2,
+            "Date": "2026-10-20T00:00:00+02:00",
+            "DayDescription": "",
+            "DayType": "WorkDay"
         },
         {
-          "HourId": 5,
-          "Start": 600,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": "NP",
-          "TeacherId": "T3",
-          "RoomId": "0I",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
+            "Atoms": [
+                {
+                    "HourId": 3,
+                    "Start": 480,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": "10",
+                    "TeacherId": "T1",
+                    "RoomId": "G4",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "Aritmetická posloupnost",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 4,
+                    "Start": 535,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "0U",
+                    "TeacherId": "T2",
+                    "RoomId": "3Z",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "Úvod - rozdíly, neměnnost, čisté funkce",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 5,
+                    "Start": 600,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "0U",
+                    "TeacherId": "T2",
+                    "RoomId": "3Z",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "Úvod - rozdíly, neměnnost, čisté funkce",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 7,
+                    "Start": 710,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "20",
+                    "TeacherId": "T6",
+                    "RoomId": "IP",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "Analytický diagram",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 9,
+                    "Start": 795,
+                    "Duration": 45,
+                    "GroupIds": ["UU"],
+                    "SubjectId": " 4",
+                    "TeacherId": "T4",
+                    "RoomId": "0R",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "B2- C1 writing - an informal e-mail",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 10,
+                    "Start": 850,
+                    "Duration": 45,
+                    "GroupIds": ["UU"],
+                    "SubjectId": " 4",
+                    "TeacherId": "T4",
+                    "RoomId": "0R",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "B2-C1 language elements - practice",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                }
+            ],
+            "AssistanceAtoms": [],
+            "DayOfWeek": 3,
+            "Date": "2026-10-21T00:00:00+02:00",
+            "DayDescription": "",
+            "DayType": "WorkDay"
         },
         {
-          "HourId": 6,
-          "Start": 655,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": "NP",
-          "TeacherId": "T3",
-          "RoomId": "0I",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
+            "Atoms": [
+                {
+                    "HourId": 3,
+                    "Start": 480,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": "SUBPRE",
+                    "TeacherId": "T1",
+                    "RoomId": "SR",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": {
+                        "ChangeSubject": null,
+                        "Day": "2026-10-22T00:00:00+02:00",
+                        "Hours": "1. hod",
+                        "ChangeType": "Added",
+                        "ChangeDisplayType": "OriginalTeacher",
+                        "Description": "Přidáno do rozvrhu: , Učitel 1, u3b",
+                        "Time": "8:00 - 8:45",
+                        "TypeAbbrev": null,
+                        "TypeName": null,
+                        "AtomType": "Hour",
+                        "ChangeLessonInfo": null,
+                        "BeginTime": null,
+                        "EndTime": null,
+                        "Start": 480,
+                        "Duration": 45
+                    },
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 4,
+                    "Start": 535,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": "SUBPRE",
+                    "TeacherId": "T1",
+                    "RoomId": "SR",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": {
+                        "ChangeSubject": null,
+                        "Day": "2026-10-22T00:00:00+02:00",
+                        "Hours": "2. hod",
+                        "ChangeType": "Added",
+                        "ChangeDisplayType": "OriginalTeacher",
+                        "Description": "Přidáno do rozvrhu: , Učitel 1, u3b",
+                        "Time": "8:55 - 9:40",
+                        "TypeAbbrev": null,
+                        "TypeName": null,
+                        "AtomType": "Hour",
+                        "ChangeLessonInfo": null,
+                        "BeginTime": null,
+                        "EndTime": null,
+                        "Start": 535,
+                        "Duration": 45
+                    },
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 5,
+                    "Start": 600,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "20",
+                    "TeacherId": "T6",
+                    "RoomId": "01",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 6,
+                    "Start": 655,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": " 8",
+                    "TeacherId": "T8",
+                    "RoomId": "CZ",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 7,
+                    "Start": 710,
+                    "Duration": 45,
+                    "GroupIds": ["UU"],
+                    "SubjectId": "17",
+                    "TeacherId": "T7",
+                    "RoomId": "OG",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 8,
+                    "Start": 765,
+                    "Duration": 45,
+                    "GroupIds": ["UU"],
+                    "SubjectId": "17",
+                    "TeacherId": "T7",
+                    "RoomId": "OG",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 12,
+                    "Start": 950,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": " 8",
+                    "TeacherId": "T8",
+                    "RoomId": "CZ",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                }
+            ],
+            "AssistanceAtoms": [],
+            "DayOfWeek": 4,
+            "Date": "2026-10-22T00:00:00+02:00",
+            "DayDescription": "",
+            "DayType": "WorkDay"
         },
         {
-          "HourId": 7,
-          "Start": 710,
-          "Duration": 45,
-          "GroupIds": [
-            "YF"
-          ],
-          "SubjectId": "50",
-          "TeacherId": "T10",
-          "RoomId": "08",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 10,
-          "Start": 850,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": " 2",
-          "TeacherId": "T9",
-          "RoomId": "G4",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
-        },
-        {
-          "HourId": 11,
-          "Start": 900,
-          "Duration": 45,
-          "GroupIds": [
-            "UD"
-          ],
-          "SubjectId": "30",
-          "TeacherId": "T9",
-          "RoomId": "G4",
-          "IsLastRoomLesson": false,
-          "CycleIds": [
-            "1"
-          ],
-          "Change": null,
-          "HomeworkIds": [],
-          "Homeworks": [],
-          "Theme": "",
-          "WeekTheme": null,
-          "Assistants": [],
-          "Notice": "",
-          "LessonRelease": "NoChange",
-          "PlannedClasification": null
+            "Atoms": [
+                {
+                    "HourId": 3,
+                    "Start": 480,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "0V",
+                    "TeacherId": "T11",
+                    "RoomId": "ZY",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 4,
+                    "Start": 535,
+                    "Duration": 45,
+                    "GroupIds": ["Y9"],
+                    "SubjectId": "0V",
+                    "TeacherId": "T11",
+                    "RoomId": "ZY",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 5,
+                    "Start": 600,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": "NP",
+                    "TeacherId": "T3",
+                    "RoomId": "0I",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 6,
+                    "Start": 655,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": "NP",
+                    "TeacherId": "T3",
+                    "RoomId": "0I",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 7,
+                    "Start": 710,
+                    "Duration": 45,
+                    "GroupIds": ["YF"],
+                    "SubjectId": "50",
+                    "TeacherId": "T10",
+                    "RoomId": "08",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 10,
+                    "Start": 850,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": " 2",
+                    "TeacherId": "T9",
+                    "RoomId": "G4",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                },
+                {
+                    "HourId": 11,
+                    "Start": 900,
+                    "Duration": 45,
+                    "GroupIds": ["UD"],
+                    "SubjectId": "30",
+                    "TeacherId": "T9",
+                    "RoomId": "G4",
+                    "IsLastRoomLesson": false,
+                    "CycleIds": ["1"],
+                    "Change": null,
+                    "HomeworkIds": [],
+                    "Homeworks": [],
+                    "Theme": "",
+                    "WeekTheme": null,
+                    "Assistants": [],
+                    "Notice": "",
+                    "LessonRelease": "NoChange",
+                    "PlannedClasification": null
+                }
+            ],
+            "AssistanceAtoms": [],
+            "DayOfWeek": 5,
+            "Date": "2026-10-23T00:00:00+02:00",
+            "DayDescription": "",
+            "DayType": "WorkDay"
         }
-      ],
-      "AssistanceAtoms": [],
-      "DayOfWeek": 5,
-      "Date": "2026-10-23T00:00:00+02:00",
-      "DayDescription": "",
-      "DayType": "WorkDay"
-    }
-  ],
-  "Classes": [
-    {
-      "Id": "0G",
-      "Abbrev": "4.D",
-      "Name": "IT23"
-    }
-  ],
-  "Groups": [
-    {
-      "ClassId": "0G",
-      "Id": "UU",
-      "Abbrev": "4.D D1",
-      "Name": "IT23 D1"
-    },
-    {
-      "ClassId": "0G",
-      "Id": "UD",
-      "Abbrev": "4.D",
-      "Name": "IT23"
-    },
-    {
-      "ClassId": "0G",
-      "Id": "Y9",
-      "Abbrev": "4.D PRG",
-      "Name": "IT23 PRG"
-    },
-    {
-      "ClassId": "0G",
-      "Id": "YF",
-      "Abbrev": "4.D 4SP",
-      "Name": "IT23 4SP"
-    }
-  ],
-  "Subjects": [
-    {
-      "Id": "10",
-      "Abbrev": "MAT",
-      "Name": "Matematika"
-    },
-    {
-      "Id": "21",
-      "Abbrev": "VAP",
-      "Name": "Vývoj aplikací"
-    },
-    {
-      "Id": "0U",
-      "Abbrev": "PRG",
-      "Name": "Programování"
-    },
-    {
-      "Id": "NP",
-      "Abbrev": "EKO",
-      "Name": "Ekonomika"
-    },
-    {
-      "Id": " 4",
-      "Abbrev": "ANJ",
-      "Name": "Anglický jazyk"
-    },
-    {
-      "Id": "0T",
-      "Abbrev": "POS",
-      "Name": "Počítačové sítě"
-    },
-    {
-      "Id": "0R",
-      "Abbrev": "OPS",
-      "Name": "Operační systémy"
-    },
-    {
-      "Id": "20",
-      "Abbrev": "INF",
-      "Name": "Informatika"
-    },
-    {
-      "Id": "SUBPRE",
-      "Abbrev": "PRE",
-      "Name": "PRE"
-    },
-    {
-      "Id": "17",
-      "Abbrev": "TEV",
-      "Name": "Tělesná výchova"
-    },
-    {
-      "Id": " 8",
-      "Abbrev": "DEJ",
-      "Name": "Dějepis"
-    },
-    {
-      "Id": " 2",
-      "Abbrev": "CJL",
-      "Name": "Český jazyk a literatura"
-    },
-    {
-      "Id": "30",
-      "Abbrev": "OBN",
-      "Name": "Občanská nauka"
-    },
-    {
-      "Id": "50",
-      "Abbrev": "AUT",
-      "Name": "Automatizace"
-    },
-    {
-      "Id": "0V",
-      "Abbrev": "MIT",
-      "Name": "Mikroprocesorová technika"
-    }
-  ],
-  "Teachers": [
-    {
-      "Id": "T1",
-      "Abbrev": "T1",
-      "Name": "Učitel 1"
-    },
-    {
-      "Id": "T2",
-      "Abbrev": "T2",
-      "Name": "Učitel 2"
-    },
-    {
-      "Id": "T3",
-      "Abbrev": "T3",
-      "Name": "Učitel 3"
-    },
-    {
-      "Id": "T4",
-      "Abbrev": "T4",
-      "Name": "Učitel 4"
-    },
-    {
-      "Id": "T5",
-      "Abbrev": "T5",
-      "Name": "Učitel 5"
-    },
-    {
-      "Id": "T6",
-      "Abbrev": "T6",
-      "Name": "Učitel 6"
-    },
-    {
-      "Id": "T7",
-      "Abbrev": "T7",
-      "Name": "Učitel 7"
-    },
-    {
-      "Id": "T8",
-      "Abbrev": "T8",
-      "Name": "Učitel 8"
-    },
-    {
-      "Id": "T9",
-      "Abbrev": "T9",
-      "Name": "Učitel 9"
-    },
-    {
-      "Id": "T10",
-      "Abbrev": "T10",
-      "Name": "Učitel 10"
-    },
-    {
-      "Id": "T11",
-      "Abbrev": "T11",
-      "Name": "Učitel 11"
-    }
-  ],
-  "Rooms": [
-    {
-      "Id": "G4",
-      "Abbrev": "fyz1",
-      "Name": "Učebna fyziky 1"
-    },
-    {
-      "Id": "30",
-      "Abbrev": "u1b",
-      "Name": "Učebna 1b"
-    },
-    {
-      "Id": "0I",
-      "Abbrev": "u1e",
-      "Name": "Učebna 1e"
-    },
-    {
-      "Id": "5H",
-      "Abbrev": "ict2",
-      "Name": "Učebna ICT 2"
-    },
-    {
-      "Id": "0R",
-      "Abbrev": "u4e",
-      "Name": "Učebna 4e"
-    },
-    {
-      "Id": "U2",
-      "Abbrev": "ict3",
-      "Name": "Učebna ICT 3"
-    },
-    {
-      "Id": "IP",
-      "Abbrev": "ict4",
-      "Name": "Učebna ICT 4"
-    },
-    {
-      "Id": "3Z",
-      "Abbrev": "ict1",
-      "Name": "Učebna ICT 1"
-    },
-    {
-      "Id": "SR",
-      "Abbrev": "u3b",
-      "Name": "Učebna 3b"
-    },
-    {
-      "Id": "OG",
-      "Abbrev": "tcv1",
-      "Name": "Tělocvična 1"
-    },
-    {
-      "Id": "CZ",
-      "Abbrev": "u4b",
-      "Name": "Učebna 4b"
-    },
-    {
-      "Id": "01",
-      "Abbrev": "ict5",
-      "Name": "Učebna ICT 5"
-    },
-    {
-      "Id": "08",
-      "Abbrev": "fyz2",
-      "Name": "Učebna fyziky 2"
-    },
-    {
-      "Id": "ZY",
-      "Abbrev": "nas2",
-      "Name": "nástrojárna 2"
-    }
-  ],
-  "Cycles": [
-    {
-      "Id": "1",
-      "Abbrev": "L",
-      "Name": "lichý"
-    }
-  ],
-  "Students": []
+    ],
+    "Classes": [
+        {
+            "Id": "0G",
+            "Abbrev": "4.D",
+            "Name": "IT23"
+        }
+    ],
+    "Groups": [
+        {
+            "ClassId": "0G",
+            "Id": "UU",
+            "Abbrev": "4.D D1",
+            "Name": "IT23 D1"
+        },
+        {
+            "ClassId": "0G",
+            "Id": "UD",
+            "Abbrev": "4.D",
+            "Name": "IT23"
+        },
+        {
+            "ClassId": "0G",
+            "Id": "Y9",
+            "Abbrev": "4.D PRG",
+            "Name": "IT23 PRG"
+        },
+        {
+            "ClassId": "0G",
+            "Id": "YF",
+            "Abbrev": "4.D 4SP",
+            "Name": "IT23 4SP"
+        }
+    ],
+    "Subjects": [
+        {
+            "Id": "10",
+            "Abbrev": "MAT",
+            "Name": "Matematika"
+        },
+        {
+            "Id": "21",
+            "Abbrev": "VAP",
+            "Name": "Vývoj aplikací"
+        },
+        {
+            "Id": "0U",
+            "Abbrev": "PRG",
+            "Name": "Programování"
+        },
+        {
+            "Id": "NP",
+            "Abbrev": "EKO",
+            "Name": "Ekonomika"
+        },
+        {
+            "Id": " 4",
+            "Abbrev": "ANJ",
+            "Name": "Anglický jazyk"
+        },
+        {
+            "Id": "0T",
+            "Abbrev": "POS",
+            "Name": "Počítačové sítě"
+        },
+        {
+            "Id": "0R",
+            "Abbrev": "OPS",
+            "Name": "Operační systémy"
+        },
+        {
+            "Id": "20",
+            "Abbrev": "INF",
+            "Name": "Informatika"
+        },
+        {
+            "Id": "SUBPRE",
+            "Abbrev": "PRE",
+            "Name": "PRE"
+        },
+        {
+            "Id": "17",
+            "Abbrev": "TEV",
+            "Name": "Tělesná výchova"
+        },
+        {
+            "Id": " 8",
+            "Abbrev": "DEJ",
+            "Name": "Dějepis"
+        },
+        {
+            "Id": " 2",
+            "Abbrev": "CJL",
+            "Name": "Český jazyk a literatura"
+        },
+        {
+            "Id": "30",
+            "Abbrev": "OBN",
+            "Name": "Občanská nauka"
+        },
+        {
+            "Id": "50",
+            "Abbrev": "AUT",
+            "Name": "Automatizace"
+        },
+        {
+            "Id": "0V",
+            "Abbrev": "MIT",
+            "Name": "Mikroprocesorová technika"
+        }
+    ],
+    "Teachers": [
+        {
+            "Id": "T1",
+            "Abbrev": "T1",
+            "Name": "Učitel 1"
+        },
+        {
+            "Id": "T2",
+            "Abbrev": "T2",
+            "Name": "Učitel 2"
+        },
+        {
+            "Id": "T3",
+            "Abbrev": "T3",
+            "Name": "Učitel 3"
+        },
+        {
+            "Id": "T4",
+            "Abbrev": "T4",
+            "Name": "Učitel 4"
+        },
+        {
+            "Id": "T5",
+            "Abbrev": "T5",
+            "Name": "Učitel 5"
+        },
+        {
+            "Id": "T6",
+            "Abbrev": "T6",
+            "Name": "Učitel 6"
+        },
+        {
+            "Id": "T7",
+            "Abbrev": "T7",
+            "Name": "Učitel 7"
+        },
+        {
+            "Id": "T8",
+            "Abbrev": "T8",
+            "Name": "Učitel 8"
+        },
+        {
+            "Id": "T9",
+            "Abbrev": "T9",
+            "Name": "Učitel 9"
+        },
+        {
+            "Id": "T10",
+            "Abbrev": "T10",
+            "Name": "Učitel 10"
+        },
+        {
+            "Id": "T11",
+            "Abbrev": "T11",
+            "Name": "Učitel 11"
+        }
+    ],
+    "Rooms": [
+        {
+            "Id": "G4",
+            "Abbrev": "fyz1",
+            "Name": "Učebna fyziky 1"
+        },
+        {
+            "Id": "30",
+            "Abbrev": "u1b",
+            "Name": "Učebna 1b"
+        },
+        {
+            "Id": "0I",
+            "Abbrev": "u1e",
+            "Name": "Učebna 1e"
+        },
+        {
+            "Id": "5H",
+            "Abbrev": "ict2",
+            "Name": "Učebna ICT 2"
+        },
+        {
+            "Id": "0R",
+            "Abbrev": "u4e",
+            "Name": "Učebna 4e"
+        },
+        {
+            "Id": "U2",
+            "Abbrev": "ict3",
+            "Name": "Učebna ICT 3"
+        },
+        {
+            "Id": "IP",
+            "Abbrev": "ict4",
+            "Name": "Učebna ICT 4"
+        },
+        {
+            "Id": "3Z",
+            "Abbrev": "ict1",
+            "Name": "Učebna ICT 1"
+        },
+        {
+            "Id": "SR",
+            "Abbrev": "u3b",
+            "Name": "Učebna 3b"
+        },
+        {
+            "Id": "OG",
+            "Abbrev": "tcv1",
+            "Name": "Tělocvična 1"
+        },
+        {
+            "Id": "CZ",
+            "Abbrev": "u4b",
+            "Name": "Učebna 4b"
+        },
+        {
+            "Id": "01",
+            "Abbrev": "ict5",
+            "Name": "Učebna ICT 5"
+        },
+        {
+            "Id": "08",
+            "Abbrev": "fyz2",
+            "Name": "Učebna fyziky 2"
+        },
+        {
+            "Id": "ZY",
+            "Abbrev": "nas2",
+            "Name": "nástrojárna 2"
+        }
+    ],
+    "Cycles": [
+        {
+            "Id": "1",
+            "Abbrev": "L",
+            "Name": "lichý"
+        }
+    ],
+    "Students": []
 }

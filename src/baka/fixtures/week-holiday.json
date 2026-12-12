@@ -1,133 +1,133 @@
 {
-  "Hours": [
-    {
-      "Id": 3,
-      "Caption": "1",
-      "BeginTime": "8:00",
-      "EndTime": "8:45",
-      "Start": 480,
-      "Duration": 45
-    },
-    {
-      "Id": 4,
-      "Caption": "2",
-      "BeginTime": "8:55",
-      "EndTime": "9:40",
-      "Start": 535,
-      "Duration": 45
-    },
-    {
-      "Id": 5,
-      "Caption": "3",
-      "BeginTime": "10:00",
-      "EndTime": "10:45",
-      "Start": 600,
-      "Duration": 45
-    },
-    {
-      "Id": 6,
-      "Caption": "4",
-      "BeginTime": "10:55",
-      "EndTime": "11:40",
-      "Start": 655,
-      "Duration": 45
-    },
-    {
-      "Id": 7,
-      "Caption": "5",
-      "BeginTime": "11:50",
-      "EndTime": "12:35",
-      "Start": 710,
-      "Duration": 45
-    },
-    {
-      "Id": 8,
-      "Caption": "6a",
-      "BeginTime": "12:45",
-      "EndTime": "13:30",
-      "Start": 765,
-      "Duration": 45
-    },
-    {
-      "Id": 9,
-      "Caption": "6b",
-      "BeginTime": "13:15",
-      "EndTime": "14:00",
-      "Start": 795,
-      "Duration": 45
-    },
-    {
-      "Id": 10,
-      "Caption": "7",
-      "BeginTime": "14:10",
-      "EndTime": "14:55",
-      "Start": 850,
-      "Duration": 45
-    },
-    {
-      "Id": 11,
-      "Caption": "8",
-      "BeginTime": "15:00",
-      "EndTime": "15:45",
-      "Start": 900,
-      "Duration": 45
-    },
-    {
-      "Id": 12,
-      "Caption": "9",
-      "BeginTime": "15:50",
-      "EndTime": "16:35",
-      "Start": 950,
-      "Duration": 45
-    }
-  ],
-  "Days": [
-    {
-      "Atoms": [],
-      "AssistanceAtoms": [],
-      "DayOfWeek": 1,
-      "Date": "2026-10-26T00:00:00+01:00",
-      "DayDescription": "ředitelské volno",
-      "DayType": "DirectorDay"
-    },
-    {
-      "Atoms": [],
-      "AssistanceAtoms": [],
-      "DayOfWeek": 2,
-      "Date": "2026-10-27T00:00:00+01:00",
-      "DayDescription": "ředitelské volno",
-      "DayType": "DirectorDay"
-    },
-    {
-      "Atoms": [],
-      "AssistanceAtoms": [],
-      "DayOfWeek": 3,
-      "Date": "2026-10-28T00:00:00+01:00",
-      "DayDescription": "Den vzniku samostatného Československého státu",
-      "DayType": "Celebration"
-    },
-    {
-      "Atoms": [],
-      "AssistanceAtoms": [],
-      "DayOfWeek": 4,
-      "Date": "2026-10-29T00:00:00+01:00",
-      "DayDescription": "podzimní prázdniny",
-      "DayType": "Holiday"
-    },
-    {
-      "Atoms": [],
-      "AssistanceAtoms": [],
-      "DayOfWeek": 5,
-      "Date": "2026-10-30T00:00:00+01:00",
-      "DayDescription": "podzimní prázdniny",
-      "DayType": "Holiday"
-    }
-  ],
-  "Classes": [],
-  "Groups": [],
-  "Subjects": [],
-  "Teachers": [],
-  "Rooms": [],
-  "Cycles": [],
-  "Students": []
+    "Hours": [
+        {
+            "Id": 3,
+            "Caption": "1",
+            "BeginTime": "8:00",
+            "EndTime": "8:45",
+            "Start": 480,
+            "Duration": 45
+        },
+        {
+            "Id": 4,
+            "Caption": "2",
+            "BeginTime": "8:55",
+            "EndTime": "9:40",
+            "Start": 535,
+            "Duration": 45
+        },
+        {
+            "Id": 5,
+            "Caption": "3",
+            "BeginTime": "10:00",
+            "EndTime": "10:45",
+            "Start": 600,
+            "Duration": 45
+        },
+        {
+            "Id": 6,
+            "Caption": "4",
+            "BeginTime": "10:55",
+            "EndTime": "11:40",
+            "Start": 655,
+            "Duration": 45
+        },
+        {
+            "Id": 7,
+            "Caption": "5",
+            "BeginTime": "11:50",
+            "EndTime": "12:35",
+            "Start": 710,
+            "Duration": 45
+        },
+        {
+            "Id": 8,
+            "Caption": "6a",
+            "BeginTime": "12:45",
+            "EndTime": "13:30",
+            "Start": 765,
+            "Duration": 45
+        },
+        {
+            "Id": 9,
+            "Caption": "6b",
+            "BeginTime": "13:15",
+            "EndTime": "14:00",
+            "Start": 795,
+            "Duration": 45
+        },
+        {
+            "Id": 10,
+            "Caption": "7",
+            "BeginTime": "14:10",
+            "EndTime": "14:55",
+            "Start": 850,
+            "Duration": 45
+        },
+        {
+            "Id": 11,
+            "Caption": "8",
+            "BeginTime": "15:00",
+            "EndTime": "15:45",
+            "Start": 900,
+            "Duration": 45
+        },
+        {
+            "Id": 12,
+            "Caption": "9",
+            "BeginTime": "15:50",
+            "EndTime": "16:35",
+            "Start": 950,
+            "Duration": 45
+        }
+    ],
+    "Days": [
+        {
+            "Atoms": [],
+            "AssistanceAtoms": [],
+            "DayOfWeek": 1,
+            "Date": "2026-10-26T00:00:00+01:00",
+            "DayDescription": "ředitelské volno",
+            "DayType": "DirectorDay"
+        },
+        {
+            "Atoms": [],
+            "AssistanceAtoms": [],
+            "DayOfWeek": 2,
+            "Date": "2026-10-27T00:00:00+01:00",
+            "DayDescription": "ředitelské volno",
+            "DayType": "DirectorDay"
+        },
+        {
+            "Atoms": [],
+            "AssistanceAtoms": [],
+            "DayOfWeek": 3,
+            "Date": "2026-10-28T00:00:00+01:00",
+            "DayDescription": "Den vzniku samostatného Československého státu",
+            "DayType": "Celebration"
+        },
+        {
+            "Atoms": [],
+            "AssistanceAtoms": [],
+            "DayOfWeek": 4,
+            "Date": "2026-10-29T00:00:00+01:00",
+            "DayDescription": "podzimní prázdniny",
+            "DayType": "Holiday"
+        },
+        {
+            "Atoms": [],
+            "AssistanceAtoms": [],
+            "DayOfWeek": 5,
+            "Date": "2026-10-30T00:00:00+01:00",
+            "DayDescription": "podzimní prázdniny",
+            "DayType": "Holiday"
+        }
+    ],
+    "Classes": [],
+    "Groups": [],
+    "Subjects": [],
+    "Teachers": [],
+    "Rooms": [],
+    "Cycles": [],
+    "Students": []
 }
