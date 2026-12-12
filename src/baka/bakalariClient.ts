@@ -1,5 +1,5 @@
 import { parseJsonSafe } from "../utils/json";
-import { BakaTimetable } from "./bakalari-types";
+import { BakaTimetable, isBakaTimetable } from "./bakalari-types";
 
 const CLIENT_ID = "ANDR";
 
@@ -173,12 +173,6 @@ export async function refresh(
         refreshToken: tokens.refresh_token,
         expiresAt: Date.now() + tokens.expires_in * 1000,
     };
-}
-
-function isBakaTimetable(value: unknown): value is BakaTimetable {
-    if (typeof value !== "object" || value === null) return false;
-    const obj = value as Record<string, unknown>;
-    return Array.isArray(obj.Days) && Array.isArray(obj.Hours);
 }
 
 export async function fetchWeek(
