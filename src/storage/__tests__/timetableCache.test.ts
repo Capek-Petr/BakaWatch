@@ -83,6 +83,8 @@ describe("timetableCache", () => {
         expect(result).toEqual([
             "week:acc2:2026-10-19",
             "hell:acc1:2026-10-19",
+            "week:acc10:2026-10-19",
+            "accounts",
         ]);
     });
 });
