@@ -1,4 +1,3 @@
-import { BakaTimetable } from "../bakalari-types";
 import {
     fetchText,
     fetchWeek,
@@ -229,9 +228,13 @@ describe("fetchWeek", () => {
             status: 200,
             text: async () => JSON.stringify(weekHoliday),
         }) as jest.Mock;
-    
-        const result = await fetchWeek("https://skola.bakalari.cz", "henlo", "2026-02-12");
-    
+
+        const result = await fetchWeek(
+            "https://skola.bakalari.cz",
+            "henlo",
+            "2026-02-12",
+        );
+
         expect(result.Days).toHaveLength(weekHoliday.Days.length);
         expect(result.Hours).toHaveLength(weekHoliday.Hours.length);
     });
@@ -242,8 +245,12 @@ describe("fetchWeek", () => {
             text: async () => JSON.stringify(weekWithChanges),
         }) as jest.Mock;
 
-        const result = await fetchWeek("https://skola.bakalari.cz", "henlo", "2026-02-12");
-    
+        const result = await fetchWeek(
+            "https://skola.bakalari.cz",
+            "henlo",
+            "2026-02-12",
+        );
+
         expect(result.Days).toHaveLength(weekWithChanges.Days.length);
         expect(result.Hours).toHaveLength(weekWithChanges.Hours.length);
     });

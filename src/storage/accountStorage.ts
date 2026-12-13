@@ -1,14 +1,14 @@
 import { parseJsonSafe } from "@/utils/json";
 import * as SecureStore from "expo-secure-store";
 
-interface StoredCredentials {
+export interface StoredCredentials {
     password: string;
     accessToken: string;
     refreshToken: string;
     expiresAt: number;
 }
 
-function isStoredCredentials(value: unknown): value is StoredCredentials {
+export function isStoredCredentials(value: unknown): value is StoredCredentials {
     if (typeof value !== "object" || value === null) return false;
     const obj = value as Record<string, unknown>;
     return (

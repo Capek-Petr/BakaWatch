@@ -13,7 +13,8 @@ export type BakaErrorCode =
     | "invalid-credentials"
     | "refresh-token-invalid"
     | "refresh-token-reused"
-    | "invalid-grant";
+    | "invalid-grant"
+    | "no-credentials";
 
 interface BakaTokenResponse {
     access_token: string;
@@ -134,7 +135,7 @@ export async function login(
     password: string,
 ): Promise<{
     accessToken: string;
-    refreshToken: string | null;
+    refreshToken: string;
     expiresAt: number;
 }> {
     const body = new URLSearchParams({
@@ -158,7 +159,7 @@ export async function refresh(
     refreshToken: string,
 ): Promise<{
     accessToken: string;
-    refreshToken: string | null;
+    refreshToken: string;
     expiresAt: number;
 }> {
     const body = new URLSearchParams({
