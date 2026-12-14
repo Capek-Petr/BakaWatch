@@ -47,3 +47,5 @@ example
 *.secrets.json
 .env
 .env.*
+
+.apk
