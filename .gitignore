@@ -48,4 +48,4 @@ example
 .env
 .env.*
 
-.apk
+*.apk
