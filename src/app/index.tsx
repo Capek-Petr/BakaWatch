@@ -1,7 +1,9 @@
-import { StyleSheet } from "react-native";
+import { Button, StyleSheet } from "react-native";
 
+import { runCheck } from "@/background/checkTask";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
+import { sendNotices } from "@/notifications/notifier";
 
 export default function HomeScreen() {
     return (
@@ -10,6 +12,16 @@ export default function HomeScreen() {
             <ThemedText themeColor='textSecondary'>
                 Rozvrh zatím není připojen.
             </ThemedText>
+            <Button
+                title='Test oznámení'
+                onPress={() =>
+                    sendNotices([{ title: "Test", body: "Oznámení funguje" }])
+                }
+            />
+            <Button
+                title='Spustit kontrolu'
+                onPress={async () => console.log(await runCheck())}
+            />
         </ThemedView>
     );
 }
