@@ -3,13 +3,13 @@ import { Alert, Button, StyleSheet } from "react-native";
 import { runCheck, todayLocal } from "@/background/checkTask";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-import { sendNotices } from "@/notifications/notifier";
-import { Link } from "expo-router";
-import { listAccounts } from "@/storage/accountList";
 import { simulateChangeInCache } from "@/debug/simulateChange";
+import { sendNotices } from "@/notifications/notifier";
+import { listAccounts } from "@/storage/accountList";
+import { Link } from "expo-router";
 
 export default function HomeScreen() {
-    async function simulateChange(){
+    async function simulateChange() {
         const [account] = await listAccounts();
         if (!account) {
             Alert.alert("Žádný účet");
@@ -42,6 +42,7 @@ export default function HomeScreen() {
                 title='Simulovat změnu'
                 onPress={async () => await simulateChange()}
             />
+            <Link href='/timetable'>Rozvrh</Link>
         </ThemedView>
     );
 }
