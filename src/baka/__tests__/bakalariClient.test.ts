@@ -73,6 +73,85 @@ describe("refresh", () => {
     });
 });
 
+/** Hlavičky odeslaného požadavku jako objekt s klíči malými písmeny. */
+function sentHeaderMap(init: RequestInit | undefined): Record<string, string> {
+    const out: Record<string, string> = {};
+    const h = init?.headers;
+    if (h === undefined || h === null) return out;
+    if (Array.isArray(h)) {
+        for (const [k, v] of h) out[k.toLowerCase()] = v;
+    } else if (typeof (h as Headers).forEach === "function" && typeof (h as Headers).get === "function") {
+        (h as Headers).forEach((v, k) => {
+            out[k.toLowerCase()] = v;
+        });
+    } else {
+        for (const [k, v] of Object.entries(h as Record<string, string>)) out[k.toLowerCase()] = v;
+    }
+    return out;
+}
+
+/**
+ * Zadání: fetchText je obecný přenos, hlavičky a tělo NEMĚNÍ.
+ *
+ * - Hlavičky od volajícího pošle beze změny a žádné vlastní nepřidává.
+ *   Content-Type pro /api/login nastavuje requestTokens, ne fetchText.
+ *   (Přepsání hlaviček způsobilo ztrátu Authorization u fetchWeek → 401.)
+ * - Tělo pošle tak, jak ho dostal.
+ * - Objekt init od volajícího nemění.
+ */
+describe("fetchText: hlavičky a tělo", () => {
+    let fetchMock: jest.Mock;
+    beforeEach(() => {
+        fetchMock = jest.fn().mockResolvedValue({ status: 200, text: async () => "ok" });
+        global.fetch = fetchMock;
+    });
+    afterEach(() => {
+        jest.restoreAllMocks();
+    });
+
+    it("pošle hlavičky volajícího beze změny a nic nepřidá", async () => {
+        await fetchText("https://skola.bakalari.cz/x", {
+            method: "GET",
+            headers: { Authorization: "Bearer t0k3n", Accept: "application/json" },
+        });
+        const init = fetchMock.mock.calls[0][1] as RequestInit;
+        expect(sentHeaderMap(init)).toEqual({
+            authorization: "Bearer t0k3n",
+            accept: "application/json",
+        });
+        expect(init.method).toBe("GET");
+    });
+
+    it("bez hlaviček od volajícího žádné nepřidá", async () => {
+        await fetchText("https://skola.bakalari.cz/x");
+        const init = fetchMock.mock.calls[0][1] as RequestInit | undefined;
+        expect(sentHeaderMap(init)).toEqual({});
+    });
+
+    it("tělo pošle tak, jak ho dostal", async () => {
+        await fetchText("https://skola.bakalari.cz/x", { method: "POST", body: "a=1&b=2" });
+        expect((fetchMock.mock.calls[0][1] as RequestInit).body).toBe("a=1&b=2");
+    });
+
+    it("nemění objekt init volajícího", async () => {
+        const init: RequestInit = {
+            method: "POST",
+            headers: { "X-Test": "1" },
+            body: "a=1",
+        };
+        const snapshot = JSON.stringify(init);
+        await fetchText("https://skola.bakalari.cz/x", init);
+        expect(JSON.stringify(init)).toBe(snapshot);
+        expect(init.body).toBe("a=1");
+    });
+
+    it("předá signal pro timeout", async () => {
+        await fetchText("https://skola.bakalari.cz/x");
+        const init = fetchMock.mock.calls[0][1] as RequestInit;
+        expect(init.signal).toBeDefined();
+    });
+});
+
 describe("fetchText", () => {
     afterEach(() => {
         jest.restoreAllMocks();
@@ -329,6 +408,23 @@ describe("requestTokens", () => {
 describe("fetchWeek", () => {
     afterEach(() => {
         jest.restoreAllMocks();
+    });
+
+    it("pošle GET na /api/3/timetable/actual s hlavičkou Authorization: Bearer <token> a bez těla", async () => {
+        const fetchMock = jest.fn().mockResolvedValue({
+            status: 200,
+            text: async () => JSON.stringify(weekHoliday),
+        });
+        global.fetch = fetchMock;
+
+        await fetchWeek("https://skola.bakalari.cz", "t0k3n", "2026-10-26");
+
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+        const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+        expect(url).toBe("https://skola.bakalari.cz/api/3/timetable/actual?date=2026-10-26");
+        expect(init.method ?? "GET").toBe("GET");
+        expect(sentHeaderMap(init).authorization).toBe("Bearer t0k3n");
+        expect(init.body ?? undefined).toBeUndefined();
     });
 
     it("vrátí BakaTimetable po správné odpovědi a parsování (prázdninový rozvrh)", async () => {

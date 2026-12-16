@@ -64,11 +64,8 @@ export async function fetchText(
         ? AbortSignal.any([init.signal, controller.signal])
         : controller.signal;
 
-    const body = init.body?.toString()
-    init.body = null;
-
     try {
-        const response = await fetch(url, { ...init, body, signal, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+        const response = await fetch(url, { ...init, signal });
         const text = await response.text();
         return new BakaHttpResponse(response.status, text);
     } catch (err) {
@@ -96,7 +93,8 @@ export async function requestTokens(
 ): Promise<BakaTokenResponse> {
     const { status, text } = await fetchText(url, {
         method: "POST",
-        body,
+        body: body.toString(),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" }
     });
 
     if (status === 400) {
