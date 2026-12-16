@@ -95,6 +95,114 @@ describe("fetchText", () => {
     });
 });
 
+/**
+ * Zadání: tělo požadavku na /api/login
+ *
+ * React Native na Androidu u těla typu URLSearchParams NEdoplní hlavičku
+ * Content-Type (Node a prohlížeč ano, proto to dřív testy nechytily).
+ * Server pak odpoví 400 "The mandatory 'Content-Type' header is missing."
+ *
+ * requestTokens proto musí:
+ *   - poslat method "POST",
+ *   - nastavit hlavičku "Content-Type: application/x-www-form-urlencoded",
+ *   - poslat tělo jako řetězec (body.toString()), ne jako objekt.
+ */
+describe("tělo požadavku na /api/login", () => {
+    const okResponse = {
+        status: 200,
+        text: async () =>
+            JSON.stringify({
+                access_token: "abc",
+                refresh_token: "def",
+                token_type: "Bearer",
+                expires_in: 3599,
+            }),
+    };
+
+    let fetchMock: jest.Mock;
+    beforeEach(() => {
+        fetchMock = jest.fn().mockResolvedValue(okResponse);
+        global.fetch = fetchMock;
+    });
+    afterEach(() => {
+        jest.restoreAllMocks();
+    });
+
+    function sentInit(): RequestInit {
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+        return fetchMock.mock.calls[0][1] as RequestInit;
+    }
+
+    // Hlavičky můžou být objekt, pole dvojic i instance Headers.
+    function headerValue(init: RequestInit, name: string): string | undefined {
+        const h = init.headers;
+        if (h === undefined) return undefined;
+        const entries: [string, string][] =
+            Array.isArray(h)
+                ? (h as [string, string][])
+                : typeof (h as Headers).forEach === "function" &&
+                    typeof (h as Headers).get === "function"
+                  ? (() => {
+                        const out: [string, string][] = [];
+                        (h as Headers).forEach((v, k) => out.push([k, v]));
+                        return out;
+                    })()
+                  : Object.entries(h as Record<string, string>);
+        return entries.find(([k]) => k.toLowerCase() === name.toLowerCase())?.[1];
+    }
+
+    function sentBody(init: RequestInit): URLSearchParams {
+        expect(typeof init.body).toBe("string");
+        return new URLSearchParams(init.body as string);
+    }
+
+    it("requestTokens posílá POST s Content-Type application/x-www-form-urlencoded", async () => {
+        await requestTokens(
+            "https://skola.bakalari.cz/api/login",
+            new URLSearchParams({ client_id: "ANDR", grant_type: "password" }),
+        );
+        const init = sentInit();
+        expect(init.method).toBe("POST");
+        expect(headerValue(init, "Content-Type")).toMatch(
+            /^application\/x-www-form-urlencoded\b/,
+        );
+    });
+
+    it("requestTokens posílá tělo jako řetězec", async () => {
+        await requestTokens(
+            "https://skola.bakalari.cz/api/login",
+            new URLSearchParams({ client_id: "ANDR", grant_type: "password" }),
+        );
+        expect(sentInit().body).toBe("client_id=ANDR&grant_type=password");
+    });
+
+    it("login posílá správná pole a správně kóduje speciální znaky", async () => {
+        await login("https://skola.bakalari.cz", "novák", "a&b=c +ř");
+        const init = sentInit();
+        expect(fetchMock.mock.calls[0][0]).toBe("https://skola.bakalari.cz/api/login");
+        expect(headerValue(init, "Content-Type")).toMatch(
+            /^application\/x-www-form-urlencoded\b/,
+        );
+        const body = sentBody(init);
+        expect(body.get("client_id")).toBe("ANDR");
+        expect(body.get("grant_type")).toBe("password");
+        expect(body.get("username")).toBe("novák");
+        expect(body.get("password")).toBe("a&b=c +ř");
+    });
+
+    it("refresh posílá správná pole se stejnou hlavičkou", async () => {
+        await refresh("https://skola.bakalari.cz", "rt-123");
+        const init = sentInit();
+        expect(headerValue(init, "Content-Type")).toMatch(
+            /^application\/x-www-form-urlencoded\b/,
+        );
+        const body = sentBody(init);
+        expect(body.get("client_id")).toBe("ANDR");
+        expect(body.get("grant_type")).toBe("refresh_token");
+        expect(body.get("refresh_token")).toBe("rt-123");
+    });
+});
+
 describe("requestTokens", () => {
     afterEach(() => {
         jest.restoreAllMocks();

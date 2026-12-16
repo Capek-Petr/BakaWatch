@@ -14,7 +14,8 @@ export type BakaErrorCode =
     | "refresh-token-invalid"
     | "refresh-token-reused"
     | "invalid-grant"
-    | "no-credentials";
+    | "no-credentials"
+    | "invalid-url";
 
 interface BakaTokenResponse {
     access_token: string;
@@ -63,8 +64,11 @@ export async function fetchText(
         ? AbortSignal.any([init.signal, controller.signal])
         : controller.signal;
 
+    const body = init.body?.toString()
+    init.body = null;
+
     try {
-        const response = await fetch(url, { ...init, signal });
+        const response = await fetch(url, { ...init, body, signal, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
         const text = await response.text();
         return new BakaHttpResponse(response.status, text);
     } catch (err) {

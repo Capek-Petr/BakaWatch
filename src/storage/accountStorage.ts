@@ -8,7 +8,9 @@ export interface StoredCredentials {
     expiresAt: number;
 }
 
-export function isStoredCredentials(value: unknown): value is StoredCredentials {
+export function isStoredCredentials(
+    value: unknown,
+): value is StoredCredentials {
     if (typeof value !== "object" || value === null) return false;
     const obj = value as Record<string, unknown>;
     return (
@@ -29,14 +31,14 @@ export async function saveCredentials(
     creds: StoredCredentials,
 ): Promise<void> {
     await SecureStore.setItemAsync(
-        `credentials:${accountId}`,
+        `credentials.${accountId}`,
         JSON.stringify(creds),
     );
 }
 export async function loadCredentials(
     accountId: string,
 ): Promise<StoredCredentials | null> {
-    const value = await SecureStore.getItemAsync(`credentials:${accountId}`);
+    const value = await SecureStore.getItemAsync(`credentials.${accountId}`);
 
     if (value === null) return null;
 
@@ -46,5 +48,5 @@ export async function loadCredentials(
 }
 
 export async function deleteCredentials(accountId: string): Promise<void> {
-    await SecureStore.deleteItemAsync(`credentials:${accountId}`);
+    await SecureStore.deleteItemAsync(`credentials.${accountId}`);
 }
