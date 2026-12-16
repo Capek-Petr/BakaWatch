@@ -1,12 +1,26 @@
-import { Button, StyleSheet } from "react-native";
+import { Alert, Button, StyleSheet } from "react-native";
 
-import { runCheck } from "@/background/checkTask";
+import { runCheck, todayLocal } from "@/background/checkTask";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { sendNotices } from "@/notifications/notifier";
 import { Link } from "expo-router";
+import { listAccounts } from "@/storage/accountList";
+import { simulateChangeInCache } from "@/debug/simulateChange";
 
 export default function HomeScreen() {
+    async function simulateChange(){
+        const [account] = await listAccounts();
+        if (!account) {
+            Alert.alert("Žádný účet");
+            return;
+        }
+        const result = await simulateChangeInCache(account.id, todayLocal());
+        Alert.alert(
+            "Simulace",
+            result ?? "Není co upravit, nejdřív spusť kontrolu.",
+        );
+    }
     return (
         <ThemedView style={styles.container}>
             <ThemedText type='title'>BakaWatch</ThemedText>
@@ -23,7 +37,11 @@ export default function HomeScreen() {
                 title='Spustit kontrolu'
                 onPress={async () => console.log(await runCheck())}
             />
-            <Link href="/login">Přidat účet</Link>
+            <Link href='/login'>Přidat účet</Link>
+            <Button
+                title='Simulovat změnu'
+                onPress={async () => await simulateChange()}
+            />
         </ThemedView>
     );
 }
