@@ -1,4 +1,3 @@
-import "@/background/checkTask"; // kvůli defineTask v globálním rozsahu
 import { registerBackgroundCheck } from "@/background/checkTask";
 import { setupNotifications } from "@/notifications/notifier";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";

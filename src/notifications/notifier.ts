@@ -1,12 +1,19 @@
 import { Notice } from "@/baka/eventText";
-import * as Notifications from "expo-notifications";
+import {
+    AndroidImportance,
+    getPermissionsAsync,
+    requestPermissionsAsync,
+    scheduleNotificationAsync,
+    setNotificationChannelAsync,
+    setNotificationHandler,
+} from "expo-notifications";
 
 export const CHANNEL_ID: string = "schedule-changes"; // id kanálu, např. "schedule-changes"
 
 /*
 setupNotifications() se volá z UI při startu aplikace, nikdy z background tasku. Dotaz na oprávnění se smí ukázat jen v popředí.
 
-    Zavolá Notifications.setNotificationHandler. 
+    Zavolá setNotificationHandler. 
     Handler vrací shouldShowBanner: true a shouldShowList: true. 
     Přidej i shouldPlaySound: false a shouldSetBadge: false.
 
@@ -25,7 +32,7 @@ sendNotices(notices) se předává jako notify do checkAllAccounts.
 */
 
 export async function setupNotifications(): Promise<boolean> {
-    Notifications.setNotificationHandler({
+    setNotificationHandler({
         handleNotification: async () => ({
             shouldPlaySound: false,
             shouldSetBadge: false,
@@ -34,24 +41,23 @@ export async function setupNotifications(): Promise<boolean> {
         }),
     });
 
-    await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
+    await setNotificationChannelAsync(CHANNEL_ID, {
         name: "Změny v rozvrhu",
-        importance: Notifications.AndroidImportance.HIGH,
+        importance: AndroidImportance.HIGH,
         vibrationPattern: [0, 250, 250, 250],
         lightColor: "#FF231F7C",
     });
 
-    const { granted } = await Notifications.getPermissionsAsync();
+    const { granted } = await getPermissionsAsync();
     if (granted) return true;
 
-    const { granted: requested } =
-        await Notifications.requestPermissionsAsync();
+    const { granted: requested } = await requestPermissionsAsync();
     return requested;
 }
 
 export async function sendNotices(notices: Notice[]): Promise<void> {
     for (const notice of notices) {
-        await Notifications.scheduleNotificationAsync({
+        await scheduleNotificationAsync({
             content: { title: notice.title, body: notice.body },
             trigger: { channelId: CHANNEL_ID },
         });

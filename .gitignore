@@ -49,3 +49,5 @@ example
 .env.*
 
 *.apk
+# lokální buildy (scripts/build.sh)
+builds/
