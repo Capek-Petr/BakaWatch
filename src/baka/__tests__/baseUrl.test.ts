@@ -1,7 +1,7 @@
 import { normalizeBaseUrl } from "../baseUrl";
 
 /**
- * Zadání: src/baka/baseUrl.ts
+ * Testy pro src/baka/baseUrl.ts
  *
  *   export function normalizeBaseUrl(raw: string): string | null
  *

@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 import { join } from "path";
 
 /**
- * Zadání: vlastní vstupní bod aplikace (index.js v kořeni projektu)
+ * Vlastní vstupní bod aplikace (index.js v kořeni projektu)
  *
  * Při spuštění na pozadí (zavřená aplikace) Android pustí JS bez vykreslení
  * komponent. Načte se jen "main" z package.json, takže _layout.tsx se vůbec

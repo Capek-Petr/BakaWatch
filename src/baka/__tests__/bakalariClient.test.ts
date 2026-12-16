@@ -91,7 +91,7 @@ function sentHeaderMap(init: RequestInit | undefined): Record<string, string> {
 }
 
 /**
- * Zadání: fetchText je obecný přenos, hlavičky a tělo NEMĚNÍ.
+ * fetchText je obecný přenos, hlavičky a tělo NEMĚNÍ.
  *
  * - Hlavičky od volajícího pošle beze změny a žádné vlastní nepřidává.
  *   Content-Type pro /api/login nastavuje requestTokens, ne fetchText.
@@ -175,7 +175,7 @@ describe("fetchText", () => {
 });
 
 /**
- * Zadání: tělo požadavku na /api/login
+ * Tělo požadavku na /api/login
  *
  * React Native na Androidu u těla typu URLSearchParams NEdoplní hlavičku
  * Content-Type (Node a prohlížeč ano, proto to dřív testy nechytily).

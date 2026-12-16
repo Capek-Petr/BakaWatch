@@ -1,41 +1,18 @@
 /**
- * Zadání: src/debug/simulateChange.ts (DOČASNÉ, jen pro ruční test oznámení)
+ * DOČASNÉ: simulace změny rozvrhu pro ruční test oznámení.
  *
- * Cíl: upravit uložený týden v cache tak, aby příští kontrola (checkAccount)
- * našla rozdíl proti skutečným datům a poslala oznámení.
+ * Upraví uložený týden v cache tak, aby příští kontrola našla rozdíl proti
+ * skutečným datům a poslala oznámení.
  *
- *   export function simulateChange(
- *       week: BakaTimetable,
- *       today: string,              // místní datum "YYYY-MM-DD"
- *   ): { week: BakaTimetable; description: string } | null
+ * simulateChange (vstup nemění, vrací kopii; jen dny od today dál):
+ * - první hodině bez změny v nejdřívějším vhodném dni dá falešnou změnu
+ *   "Canceled" s popisem "BakaWatch test" → diff ohlásí "lesson-restored"
+ * - když taková hodina není, přepne DayType dne (WorkDay ↔ Holiday)
+ *   → diff ohlásí "day-changed"
+ * - když není žádný vhodný den, vrátí null
  *
- * 1. Vstup NEMĚNÍ, vrací upravenou kopii.
- * 2. Pracuje jen se dny, jejichž datum (část Day.Date před "T") je >= today.
- *    Diff starší dny ignoruje.
- * 3. Přednost má hodina: v nejdřívějším takovém dni, který má atom
- *    s Change === null a SubjectId !== null, vezme PRVNÍ takový atom (pořadí
- *    v Atoms) a nastaví mu falešnou změnu. Ostatní pole atomu se nemění.
- *    Falešná změna: ChangeType "Canceled", Description "BakaWatch test",
- *    Day = datum dne, Start/Duration z atomu, musí projít isBakaChange.
- *    Skutečná data pak změnu nemají, takže diff ohlásí "lesson-restored".
- * 4. Když takový atom v žádném relevantním dni není, změní DayType
- *    nejdřívějšího relevantního dne: "WorkDay" → "Holiday", jinak → "WorkDay".
- *    Diff pak ohlásí "day-changed".
- * 5. Když žádný relevantní den není, vrátí null.
- * 6. Upravený týden musí dál projít isBakaTimetable (jinak by ho loadWeek
- *    zahodil). description je krátký popis pro uživatele a obsahuje datum.
- *
- *   export async function simulateChangeInCache(
- *       accountId: string,
- *       today: string,
- *   ): Promise<string | null>
- *
- * 7. Zkouší týdny mondayOf(today) a pak addDays(mondayOf(today), 7). Minulý
- *    týden ne. Pro každý: loadWeek. Když vrátí null, nebo simulateChange
- *    vrátí null, pokračuje dalším týdnem.
- * 8. První úspěšnou úpravu uloží (saveWeek(accountId, weekDate, upravený))
- *    a vrátí description. Uloží nejvýš jeden týden.
- * 9. Když nic upravit nejde, vrátí null a nic neukládá.
+ * simulateChangeInCache zkusí tento a pak příští týden, uloží nejvýš jeden
+ * upravený týden a vrátí popis změny (nebo null).
  */
 
 import {
