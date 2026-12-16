@@ -136,7 +136,11 @@ export default function TimetableScreen() {
             <FlatList
                 data={day && offText === null ? day.lessons : []}
                 keyExtractor={(lesson) => lesson.key}
-                contentContainerStyle={styles.list}
+                contentContainerStyle={[
+                    styles.list,
+                    // odsazení od navigační lišty dole
+                    { paddingBottom: insets.bottom + Spacing.four },
+                ]}
                 renderItem={({ item }) => <LessonRow lesson={item} />}
                 ListEmptyComponent={
                     <ThemedText themeColor='textSecondary' style={styles.empty}>

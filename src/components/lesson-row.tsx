@@ -30,7 +30,9 @@ export function LessonRow({ lesson }: { lesson: LessonView }) {
             <View style={styles.time}>
                 <ThemedText type='smallBold'>{lesson.caption}</ThemedText>
                 <ThemedText type='small' themeColor='textSecondary'>
-                    {lesson.beginTime}–{lesson.endTime}
+                    {lesson.beginTime}
+                    {"\n"}
+                    {lesson.endTime}
                 </ThemedText>
             </View>
             <View style={styles.info}>
@@ -72,7 +74,7 @@ const styles = StyleSheet.create({
         borderLeftWidth: 4,
     },
     time: {
-        width: 72,
+        width: 56, // začátek a konec pod sebou, nezalomí se ani při větším písmu
     },
     info: {
         flex: 1,
