@@ -37,12 +37,16 @@ export default function HomeScreen() {
                 title='Spustit kontrolu'
                 onPress={async () => console.log(await runCheck())}
             />
-            <Link href='/login'>Přidat účet</Link>
+            <Link href='/login'>
+                <ThemedText type='linkPrimary'>Přidat účet</ThemedText>
+            </Link>
             <Button
                 title='Simulovat změnu'
                 onPress={async () => await simulateChange()}
             />
-            <Link href='/timetable'>Rozvrh</Link>
+            <Link href='/timetable'>
+                <ThemedText type='linkPrimary'>Rozvrh</ThemedText>
+            </Link>
         </ThemedView>
     );
 }
