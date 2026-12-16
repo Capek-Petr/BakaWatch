@@ -4,6 +4,7 @@ import { runCheck } from "@/background/checkTask";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { sendNotices } from "@/notifications/notifier";
+import { Link } from "expo-router";
 
 export default function HomeScreen() {
     return (
@@ -22,6 +23,7 @@ export default function HomeScreen() {
                 title='Spustit kontrolu'
                 onPress={async () => console.log(await runCheck())}
             />
+            <Link href="/login">Přidat účet</Link>
         </ThemedView>
     );
 }
