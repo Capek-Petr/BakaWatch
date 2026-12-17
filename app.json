@@ -34,7 +34,14 @@
           "imageWidth": 76
         }
       ],
-      "expo-build-properties"
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "# WorkManager creates its Room database by reflection, R8 must keep the constructor\n-keep class * extends androidx.room.RoomDatabase { void <init>(); }"
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
