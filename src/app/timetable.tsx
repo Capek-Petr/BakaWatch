@@ -1,9 +1,10 @@
 /**
  * Obrazovka rozvrhu.
  *
- * Při každém zobrazení načte týden z cache (loadDisplayWeek) pro první účet
- * a vybere výchozí den (pickInitialDayIndex). Nahoře jsou záložky dnů, pod
- * nimi seznam hodin, u dne bez výuky text místo hodin.
+ * Při každém zobrazení načte týden z cache (loadDisplayWeek) pro vybraný
+ * účet (getSelectedAccount) a vybere výchozí den (pickInitialDayIndex).
+ * Při více účtech je nahoře přepínač účtů, pod ním záložky dnů a seznam
+ * hodin, u dne bez výuky text místo hodin.
  *
  * Z Bakalářů stahuje (runCheck) jen na žádost uživatele: tahem dolů nebo
  * tlačítkem "Stáhnout", když rozvrh v cache ještě není.
@@ -15,12 +16,12 @@ import { LessonRow } from "@/components/lesson-row";
 import { ThemedText } from "@/components/themed-text";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
+import { getSelectedAccount, selectAccount } from "@/services/accounts";
 import { DisplayWeek, loadDisplayWeek } from "@/services/displayWeek";
-import { listAccounts } from "@/storage/accountList";
+import { AccountMeta, listAccounts } from "@/storage/accountList";
 import { dayTabLabel, nonSchoolDayText } from "@/ui/timetableLabels";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
     ActivityIndicator,
     Button,
@@ -31,6 +32,10 @@ import {
     StyleSheet,
     View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+// barva vybraného účtu, stejná jako u odkazů (ThemedText type='linkPrimary')
+const ACCENT = "#3c87f7";
 
 export default function TimetableScreen() {
     const theme = useTheme();
@@ -39,17 +44,26 @@ export default function TimetableScreen() {
     const [dayIndex, setDayIndex] = useState<number>(-1);
     const [loading, setLoading] = useState<boolean>(false);
     const [refreshing, setRefreshing] = useState<boolean>(false);
+    const [accounts, setAccounts] = useState<AccountMeta[]>([]);
+    const [selectedId, setSelectedId] = useState<string | null>(null);
 
     const load = useCallback(async () => {
         setLoading(true);
         try {
-            const accounts = await listAccounts();
-            if (accounts.length === 0) {
+            const list = await listAccounts();
+            setAccounts(list);
+            if (list.length === 0) {
                 setData(null);
                 return;
             }
             const today = todayLocal();
-            const w = await loadDisplayWeek(accounts[0].id, today);
+            const account = await getSelectedAccount();
+            if (!account) {
+                setData(null);
+                return;
+            }
+            setSelectedId(account.id);
+            const w = await loadDisplayWeek(account.id, today);
             setData(w);
             setDayIndex(w ? pickInitialDayIndex(w.week, today) : -1);
         } finally {
@@ -73,19 +87,71 @@ export default function TimetableScreen() {
         }
     }
 
+    const accountTabs = accounts.length > 1 && (
+        <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={[
+                styles.accountBar,
+                { borderBottomColor: theme.backgroundSelected },
+            ]}
+            contentContainerStyle={styles.accounts}
+        >
+            {accounts.map((acc) => (
+                <Pressable
+                    key={acc.id}
+                    onPress={async () => {
+                        await selectAccount(acc.id);
+                        await load();
+                    }}
+                    style={[
+                        styles.account,
+                        {
+                            borderBottomColor:
+                                acc.id === selectedId
+                                    ? ACCENT
+                                    : "transparent",
+                        },
+                    ]}
+                >
+                    <ThemedText
+                        type='smallBold'
+                        style={{
+                            color:
+                                acc.id === selectedId
+                                    ? theme.text
+                                    : theme.textSecondary,
+                        }}
+                    >
+                        {acc.username}
+                    </ThemedText>
+                </Pressable>
+            ))}
+        </ScrollView>
+    );
+
     if (data === null) {
         return (
             <View
-                style={[styles.center, { backgroundColor: theme.background }]}
+                style={[
+                    styles.screen,
+                    {
+                        backgroundColor: theme.background,
+                        paddingTop: insets.top,
+                    },
+                ]}
             >
-                {loading || refreshing ? (
-                    <ActivityIndicator />
-                ) : (
-                    <>
-                        <ThemedText>Rozvrh zatím není stažený</ThemedText>
-                        <Button title='Stáhnout' onPress={onRefresh} />
-                    </>
-                )}
+                {accountTabs}
+                <View style={styles.center}>
+                    {loading || refreshing ? (
+                        <ActivityIndicator />
+                    ) : (
+                        <>
+                            <ThemedText>Rozvrh zatím není stažený</ThemedText>
+                            <Button title='Stáhnout' onPress={onRefresh} />
+                        </>
+                    )}
+                </View>
             </View>
         );
     }
@@ -98,6 +164,7 @@ export default function TimetableScreen() {
                 { backgroundColor: theme.background, paddingTop: insets.top },
             ]}
         >
+            {accountTabs}
             <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -132,7 +199,7 @@ export default function TimetableScreen() {
                     </Pressable>
                 ))}
             </ScrollView>
-            
+
             <FlatList
                 data={day && offText === null ? day.lessons : []}
                 keyExtractor={(lesson) => lesson.key}
@@ -168,6 +235,19 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         gap: Spacing.three,
         padding: Spacing.four,
+    },
+    accountBar: {
+        flexGrow: 0,
+        borderBottomWidth: StyleSheet.hairlineWidth, // tenká čára pod účty
+    },
+    accounts: {
+        gap: Spacing.three,
+        paddingHorizontal: Spacing.three,
+    },
+    account: {
+        paddingHorizontal: Spacing.one,
+        paddingVertical: Spacing.two,
+        borderBottomWidth: 2, // podtržení vybraného účtu
     },
     tabsBar: {
         flexGrow: 0, // bez toho zabere vodorovný ScrollView půl obrazovky
