@@ -11,6 +11,7 @@
  * "Přidat účet" otevře přihlášení, nový účet se tam rovnou vybere.
  */
 
+import { accountDisplayName } from "@/services/accountName";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ThemedText } from "@/components/themed-text";
 import { Spacing } from "@/constants/theme";
@@ -97,9 +98,12 @@ export default function AccountsScreen() {
                 ]}
             >
                 <View style={styles.info}>
-                    <ThemedText type='smallBold'>{account.username}</ThemedText>
+                    <ThemedText type='smallBold'>{accountDisplayName(account)}</ThemedText>
                     <ThemedText type='small' themeColor='textSecondary'>
-                        {account.schoolName}
+                        {/* s vlastním jménem ukáže i přihlašovací jméno */}
+                        {account.displayName
+                            ? `${account.username} · ${account.schoolName}`
+                            : account.schoolName}
                     </ThemedText>
                     {selected && (
                         <ThemedText type='smallBold' style={styles.selected}>
@@ -177,7 +181,7 @@ export default function AccountsScreen() {
                 title='Smazat účet?'
                 message={
                     toDelete
-                        ? `Účet ${toDelete.username} (${toDelete.schoolName}) se smaže z telefonu i s uloženým heslem a rozvrhem.`
+                        ? `Účet ${accountDisplayName(toDelete)} (${toDelete.schoolName}) se smaže z telefonu i s uloženým heslem a rozvrhem.`
                         : ""
                 }
                 confirmLabel='Smazat'

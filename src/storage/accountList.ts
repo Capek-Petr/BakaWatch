@@ -6,6 +6,7 @@ export interface AccountMeta {
     username: string;
     schoolName: string;
     baseUrl: string;
+    displayName?: string; // vlastní jméno, bez něj se ukazuje username
 }
 
 function isAccountMeta(meta: unknown): meta is AccountMeta {
@@ -15,7 +16,8 @@ function isAccountMeta(meta: unknown): meta is AccountMeta {
         typeof obj.id === "string" &&
         typeof obj.username === "string" &&
         typeof obj.schoolName === "string" &&
-        typeof obj.baseUrl === "string"
+        typeof obj.baseUrl === "string" &&
+        (obj.displayName === undefined || typeof obj.displayName === "string")
     );
 }
 
@@ -39,4 +41,26 @@ export async function removeAccount(accountId: string): Promise<void> {
         "accounts",
         JSON.stringify(accounts.filter((e) => e.id !== accountId)),
     );
+}
+
+/**
+ * Nastaví vlastní jméno účtu, null ho zruší (pole se z účtu odstraní).
+ * Jméno se uloží tak, jak přišlo, upravuje ho volající
+ * (normalizeDisplayName). Pořadí účtů se nemění. Neznámé id nic nedělá.
+ */
+export async function renameAccount(
+    accountId: string,
+    displayName: string | null,
+): Promise<void> {
+    const accounts = await listAccounts();
+    if (!accounts.some((a) => a.id === accountId)) return;
+
+    const updated = accounts.map((a) => {
+        if (a.id !== accountId) return a;
+        const copy: AccountMeta = { ...a };
+        if (displayName === null) delete copy.displayName;
+        else copy.displayName = displayName;
+        return copy;
+    });
+    await AsyncStorage.setItem("accounts", JSON.stringify(updated));
 }

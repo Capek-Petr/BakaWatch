@@ -16,6 +16,7 @@ import { LessonRow } from "@/components/lesson-row";
 import { ThemedText } from "@/components/themed-text";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
+import { accountDisplayName } from "@/services/accountName";
 import { getSelectedAccount, selectAccount } from "@/services/accounts";
 import { DisplayWeek, loadDisplayWeek } from "@/services/displayWeek";
 import { AccountMeta, listAccounts } from "@/storage/accountList";
@@ -123,7 +124,7 @@ export default function TimetableScreen() {
                                     : theme.textSecondary,
                         }}
                     >
-                        {acc.username}
+                        {accountDisplayName(acc)}
                     </ThemedText>
                 </Pressable>
             ))}

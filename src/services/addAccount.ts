@@ -118,6 +118,9 @@ export async function addAccountWithLogin(
         schoolName: schoolName,
         baseUrl: normalizedUrl,
     };
+    // vlastní jméno se novým přihlášením neztratí
+    if (existingAccount?.displayName !== undefined)
+        meta.displayName = existingAccount.displayName;
 
     await saveCredentials(meta.id, credentials);
 

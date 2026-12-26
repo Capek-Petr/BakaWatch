@@ -4,21 +4,24 @@
  * Při více účtech dostane titulek oznámení na začátek jméno účtu
  * ("Capek76231: Hodina zrušena"), aby bylo poznat, kterého účtu se týká.
  * Když mají dva účty stejné jméno (různé školy), přidá se škola:
- * "novak (SPŠ): ...". Při jediném účtu notifierForAccount vrací notify
- * beze změny.
+ * "novak (SPŠ): ...". Jménem se myslí zobrazované jméno
+ * (accountDisplayName), tedy vlastní jméno účtu, pokud ho má. Při jediném
+ * účtu notifierForAccount vrací notify beze změny.
  */
 
 import type { Notice } from "@/baka/eventText";
 import type { AccountMeta } from "@/storage/accountList";
+import { accountDisplayName } from "./accountName";
 
 export function accountLabel(
     account: AccountMeta,
     accounts: AccountMeta[],
 ): string {
-    if (accounts.filter((acc) => acc.username === account.username).length > 1) {
-        return `${account.username} (${account.schoolName})`;
+    const name = accountDisplayName(account);
+    if (accounts.filter((acc) => accountDisplayName(acc) === name).length > 1) {
+        return `${name} (${account.schoolName})`;
     }
-    return account.username;
+    return name;
 }
 
 export function labelNotices(notices: Notice[], label: string): Notice[] {

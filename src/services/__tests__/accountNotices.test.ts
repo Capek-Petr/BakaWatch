@@ -66,6 +66,50 @@ describe("accountLabel", () => {
     });
 });
 
+describe("accountLabel s vlastním jménem", () => {
+    it("vlastní jméno místo username", () => {
+        const a = { ...acc("a1", "novak"), displayName: "Petr" };
+        const b = acc("a2", "svoboda");
+        expect(accountLabel(a, [a, b])).toBe("Petr");
+    });
+
+    it("prázdné vlastní jméno → username", () => {
+        const a = { ...acc("a1", "novak"), displayName: "  " };
+        expect(accountLabel(a, [a, acc("a2", "svoboda")])).toBe("novak");
+    });
+
+    it("stejné username, ale jeden účet přejmenovaný → bez školy", () => {
+        const a = { ...acc("a1", "novak", "Gymnázium"), displayName: "Petr" };
+        const b = acc("a2", "novak", "SPŠ");
+        expect(accountLabel(a, [a, b])).toBe("Petr");
+        expect(accountLabel(b, [a, b])).toBe("novak");
+    });
+
+    it("vlastní jméno shodné s username jiného účtu → se školou", () => {
+        const a = { ...acc("a1", "novak", "Gymnázium"), displayName: "svoboda" };
+        const b = acc("a2", "svoboda", "SPŠ");
+        expect(accountLabel(a, [a, b])).toBe("svoboda (Gymnázium)");
+        expect(accountLabel(b, [a, b])).toBe("svoboda (SPŠ)");
+    });
+
+    it("dvě stejná vlastní jména → se školou", () => {
+        const a = { ...acc("a1", "novak", "Gymnázium"), displayName: "Já" };
+        const b = { ...acc("a2", "svoboda", "SPŠ"), displayName: "Já" };
+        expect(accountLabel(a, [a, b])).toBe("Já (Gymnázium)");
+    });
+
+    it("notifierForAccount použije vlastní jméno", async () => {
+        const notify = jest.fn(async () => {});
+        const a = { ...acc("a1", "novak"), displayName: "Petr" };
+        await notifierForAccount(a, [a, acc("a2", "svoboda")], notify)([
+            notices[0],
+        ]);
+        expect(notify).toHaveBeenCalledWith([
+            { title: "Petr: Hodina zrušena", body: notices[0].body },
+        ]);
+    });
+});
+
 describe("labelNotices", () => {
     it("přidá jméno na začátek titulku, text nechá", () => {
         expect(labelNotices(notices, "novak")).toEqual([

@@ -187,6 +187,34 @@ describe("addAccountWithLogin", () => {
             expect(meta.id).toBe("new-id");
         });
 
+        it("přenese vlastní jméno existujícího účtu", async () => {
+            mocked.listAccounts.mockResolvedValue([
+                { ...existing, displayName: "Můj účet" },
+            ]);
+            const meta = await addAccountWithLogin(input(), fixedId);
+            expect(meta.displayName).toBe("Můj účet");
+            expect(mocked.addAccount).toHaveBeenCalledWith(
+                expect.objectContaining({ id: "old-id", displayName: "Můj účet" }),
+            );
+        });
+
+        it("existující účet bez vlastního jména ho nedostane", async () => {
+            mocked.listAccounts.mockResolvedValue([existing]);
+            const meta = await addAccountWithLogin(input(), fixedId);
+            expect(meta).not.toHaveProperty("displayName");
+            expect(mocked.addAccount.mock.calls[0][0]).not.toHaveProperty(
+                "displayName",
+            );
+        });
+
+        it("nový účet nepřebírá jméno jiného účtu", async () => {
+            mocked.listAccounts.mockResolvedValue([
+                { ...existing, displayName: "Můj účet" },
+            ]);
+            const meta = await addAccountWithLogin(input({ username: "svoboda" }), fixedId);
+            expect(meta).not.toHaveProperty("displayName");
+        });
+
         it("když selže addAccount, údaje existujícího účtu nemaže", async () => {
             mocked.listAccounts.mockResolvedValue([existing]);
             mocked.addAccount.mockRejectedValue(new Error("disk full"));
