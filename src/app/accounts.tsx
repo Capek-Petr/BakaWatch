@@ -11,7 +11,10 @@
  * "Přidat účet" otevře přihlášení, nový účet se tam rovnou vybere.
  */
 
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ThemedText } from "@/components/themed-text";
+import { Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
 import {
     deleteAccountCompletely,
     getSelectedAccount,
@@ -20,8 +23,6 @@ import {
 import { AccountMeta, listAccounts } from "@/storage/accountList";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Spacing } from "@/constants/theme";
-import { useTheme } from "@/hooks/use-theme";
 import {
     Alert,
     FlatList,
@@ -39,6 +40,7 @@ export default function AccountsScreen() {
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [busy, setBusy] = useState<boolean>(false);
     const [refreshing, setRefreshing] = useState<boolean>(false);
+    const [toDelete, setToDelete] = useState<AccountMeta | null>(null);
 
     const load = useCallback(async () => {
         setBusy(true);
@@ -57,21 +59,7 @@ export default function AccountsScreen() {
     );
 
     function confirmDelete(account: AccountMeta) {
-        Alert.alert(
-            "Smazat účet?",
-            `Opravdu chceš smazat účet ${account.username} (${account.schoolName})?\nTímto se smažou uložená hesla i rozvrhy`,
-            [
-                {
-                    text: "Zrušit",
-                    style: "cancel",
-                },
-                {
-                    text: "Smazat",
-                    onPress: () => remove(account),
-                    style: "destructive",
-                },
-            ],
-        );
+        setToDelete(account);
     }
 
     async function remove(account: AccountMeta) {
@@ -161,10 +149,7 @@ export default function AccountsScreen() {
                 renderItem={({ item }) => accountRow(item)}
                 contentContainerStyle={styles.list}
                 ListEmptyComponent={
-                    <ThemedText
-                        themeColor='textSecondary'
-                        style={styles.empty}
-                    >
+                    <ThemedText themeColor='textSecondary' style={styles.empty}>
                         Žádný účet
                     </ThemedText>
                 }
@@ -187,6 +172,23 @@ export default function AccountsScreen() {
             >
                 <ThemedText style={styles.addText}>Přidat účet</ThemedText>
             </Pressable>
+            <ConfirmDialog
+                visible={toDelete !== null}
+                title='Smazat účet?'
+                message={
+                    toDelete
+                        ? `Účet ${toDelete.username} (${toDelete.schoolName}) se smaže z telefonu i s uloženým heslem a rozvrhem.`
+                        : ""
+                }
+                confirmLabel='Smazat'
+                destructive
+                onCancel={() => setToDelete(null)}
+                onConfirm={() => {
+                    const acc = toDelete;
+                    setToDelete(null);
+                    if (acc) remove(acc);
+                }}
+            />
         </View>
     );
 }
