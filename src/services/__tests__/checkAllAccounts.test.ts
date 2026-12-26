@@ -1,4 +1,5 @@
 import { BakaError } from "@/baka/bakalariClient";
+import type { Notice } from "@/baka/eventText";
 import type { AccountMeta } from "@/storage/accountList";
 import { listAccounts } from "@/storage/accountList";
 import { checkAccount } from "../checkAccount";
@@ -29,6 +30,9 @@ jest.mock("../checkAccount", () => ({
  *    (s původním objektem chyby) a pokračuje se dál.
  * 4. Funkce kvůli chybě účtu nevyhodí výjimku, vždy vrátí souhrn.
  * 5. Pokud selže samotné načtení seznamu účtů, chyba se vyhodí dál.
+ * 6. Jako notify předává notifierForAccount(account, accounts, notify):
+ *    při jednom účtu přímo notify, při více účtech obal, který dá do
+ *    titulků jméno účtu (viz accountNotices.ts).
  */
 describe("checkAllAccounts", () => {
     const acc1: AccountMeta = { id: "acc1", username: "a", schoolName: "s", baseUrl: "https://a.cz" };
@@ -57,9 +61,10 @@ describe("checkAllAccounts", () => {
         const result = await checkAllAccounts(today, notify);
 
         expect(checkAccount).toHaveBeenCalledTimes(3);
-        expect(checkAccount).toHaveBeenNthCalledWith(1, acc1, today, notify);
-        expect(checkAccount).toHaveBeenNthCalledWith(2, acc2, today, notify);
-        expect(checkAccount).toHaveBeenNthCalledWith(3, acc3, today, notify);
+        // při více účtech se předává obal notify (viz testy níže)
+        expect(checkAccount).toHaveBeenNthCalledWith(1, acc1, today, expect.any(Function));
+        expect(checkAccount).toHaveBeenNthCalledWith(2, acc2, today, expect.any(Function));
+        expect(checkAccount).toHaveBeenNthCalledWith(3, acc3, today, expect.any(Function));
         expect(result).toEqual({ ok: ["acc1", "acc2", "acc3"], failed: [] });
     });
 
@@ -115,5 +120,46 @@ describe("checkAllAccounts", () => {
         );
 
         expect(checkAccount).not.toHaveBeenCalled();
+    });
+
+    it("jediný účet -> checkAccount dostane přímo notify", async () => {
+        (listAccounts as jest.Mock).mockResolvedValue([acc1]);
+        (checkAccount as jest.Mock).mockResolvedValue(undefined);
+
+        await checkAllAccounts(today, notify);
+
+        expect((checkAccount as jest.Mock).mock.calls[0][2]).toBe(notify);
+    });
+
+    it("víc účtů -> oznámení každého účtu mají v titulku jeho jméno", async () => {
+        (listAccounts as jest.Mock).mockResolvedValue([acc1, acc2]);
+        (checkAccount as jest.Mock).mockImplementation(
+            async (account: AccountMeta, _today: string, accountNotify: (n: Notice[]) => Promise<void>) => {
+                await accountNotify([{ title: "Hodina zrušena", body: account.id }]);
+            },
+        );
+        notify.mockResolvedValue(undefined);
+
+        await checkAllAccounts(today, notify);
+
+        expect(notify).toHaveBeenCalledTimes(2);
+        expect(notify).toHaveBeenNthCalledWith(1, [{ title: "a: Hodina zrušena", body: "acc1" }]);
+        expect(notify).toHaveBeenNthCalledWith(2, [{ title: "b: Hodina zrušena", body: "acc2" }]);
+    });
+
+    it("víc účtů -> chyba z notify se dostane do failed toho účtu", async () => {
+        (listAccounts as jest.Mock).mockResolvedValue([acc1, acc2]);
+        const error = new Error("doručení selhalo");
+        (checkAccount as jest.Mock).mockImplementation(
+            async (_account: AccountMeta, _today: string, accountNotify: (n: Notice[]) => Promise<void>) => {
+                await accountNotify([{ title: "T", body: "B" }]);
+            },
+        );
+        notify.mockRejectedValueOnce(error).mockResolvedValue(undefined);
+
+        const result = await checkAllAccounts(today, notify);
+
+        expect(result.failed).toEqual([{ accountId: "acc1", error }]);
+        expect(result.ok).toEqual(["acc2"]);
     });
 });

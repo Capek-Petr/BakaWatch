@@ -1,5 +1,6 @@
 import { Notice } from "@/baka/eventText";
 import { listAccounts } from "@/storage/accountList";
+import { notifierForAccount } from "./accountNotices";
 import { checkAccount } from "./checkAccount";
 
 export interface CheckAllResult {
@@ -17,7 +18,11 @@ export async function checkAllAccounts(
 
     for (const account of accounts) {
         try {
-            await checkAccount(account, today, notify);
+            await checkAccount(
+                account,
+                today,
+                notifierForAccount(account, accounts, notify),
+            );
             result.ok.push(account.id);
         } catch (err) {
             result.failed.push({ accountId: account.id, error: err });
