@@ -16,6 +16,7 @@ import {
 } from "@/services/addAccount";
 import { router } from "expo-router";
 import { useState } from "react";
+import { selectAccount } from "@/services/accounts";
 
 export default function LoginScreen() {
     const theme = useTheme();
@@ -37,12 +38,13 @@ export default function LoginScreen() {
         setLoading(true);
         setError(null);
         try {
-            await addAccountWithLogin({
+            const acc = await addAccountWithLogin({
                 baseUrl,
                 username,
                 password,
                 schoolName,
             });
+            await selectAccount(acc.id);
             if (router.canGoBack()) router.back();
             else router.replace("/");
         } catch (err) {

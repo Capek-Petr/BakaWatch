@@ -47,6 +47,10 @@ export default function HomeScreen() {
             <Link href='/timetable'>
                 <ThemedText type='linkPrimary'>Rozvrh</ThemedText>
             </Link>
+
+            <Link href='/accounts'>
+                <ThemedText type='linkPrimary'>Seznam účtů</ThemedText>
+            </Link>
         </ThemedView>
     );
 }
