@@ -21,7 +21,8 @@ import { getSelectedAccount, selectAccount } from "@/services/accounts";
 import { DisplayWeek, loadDisplayWeek } from "@/services/displayWeek";
 import { AccountMeta, listAccounts } from "@/storage/accountList";
 import { dayTabLabel, nonSchoolDayText } from "@/ui/timetableLabels";
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
+import { Users } from "lucide-react-native";
 import { useCallback, useState } from "react";
 import {
     ActivityIndicator,
@@ -55,6 +56,7 @@ export default function TimetableScreen() {
             setAccounts(list);
             if (list.length === 0) {
                 setData(null);
+                router.replace("/login");
                 return;
             }
             const today = todayLocal();
@@ -109,9 +111,7 @@ export default function TimetableScreen() {
                         styles.account,
                         {
                             borderBottomColor:
-                                acc.id === selectedId
-                                    ? ACCENT
-                                    : "transparent",
+                                acc.id === selectedId ? ACCENT : "transparent",
                         },
                     ]}
                 >
@@ -131,6 +131,24 @@ export default function TimetableScreen() {
         </ScrollView>
     );
 
+    const accountListButton = (
+        <View style={styles.header}>
+            <ThemedText type='subtitle'>Rozvrh</ThemedText>
+            <Pressable
+                onPress={() => router.push("/accounts")}
+                accessibilityLabel='Účty'
+                hitSlop={Spacing.two} // větší plocha pro klepnutí
+                style={({ pressed }) => [
+                    styles.headerButton,
+                    { backgroundColor: theme.backgroundElement },
+                    pressed && styles.pressed,
+                ]}
+            >
+                <Users size={24} color={theme.text} />
+            </Pressable>
+        </View>
+    );
+
     if (data === null) {
         return (
             <View
@@ -142,6 +160,7 @@ export default function TimetableScreen() {
                     },
                 ]}
             >
+                {accountListButton}
                 {accountTabs}
                 <View style={styles.center}>
                     {loading || refreshing ? (
@@ -165,6 +184,7 @@ export default function TimetableScreen() {
                 { backgroundColor: theme.background, paddingTop: insets.top },
             ]}
         >
+            {accountListButton}
             {accountTabs}
             <ScrollView
                 horizontal
@@ -227,6 +247,21 @@ export default function TimetableScreen() {
 }
 
 const styles = StyleSheet.create({
+    header: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between", // nadpis vlevo, ikona vpravo
+        paddingHorizontal: Spacing.three,
+        paddingTop: Spacing.three,
+        paddingBottom: Spacing.two,
+    },
+    headerButton: {
+        padding: Spacing.two,
+        borderRadius: 999, // kulaté tlačítko
+    },
+    pressed: {
+        opacity: 0.6,
+    },
     screen: {
         flex: 1,
     },

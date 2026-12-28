@@ -34,7 +34,7 @@ import {
     listAccounts,
     renameAccount,
 } from "@/storage/accountList";
-import { router, useFocusEffect } from "expo-router";
+import { Link, router, useFocusEffect } from "expo-router";
 import { Trash2, UserPen } from "lucide-react-native";
 import { useCallback, useState } from "react";
 import {
@@ -60,7 +60,11 @@ export default function AccountsScreen() {
     const load = useCallback(async () => {
         setBusy(true);
         try {
-            setAccounts(await listAccounts());
+            const list = await listAccounts();
+            if (list.length === 0) {
+                router.replace("/login");
+            }
+            setAccounts(list);
             setSelectedId((await getSelectedAccount())?.id ?? null);
         } finally {
             setBusy(false);
@@ -150,6 +154,7 @@ export default function AccountsScreen() {
                         styles.rename,
                         pressed && styles.dimmed,
                     ]}
+                    accessibilityLabel='Přejmenovat'
                 >
                     <UserPen size={20} color={theme.textSecondary} />
                 </Pressable>
@@ -161,6 +166,7 @@ export default function AccountsScreen() {
                         styles.delete,
                         pressed && styles.dimmed,
                     ]}
+                    accessibilityLabel='Smazat'
                 >
                     <Trash2 size={20} color={DANGER} />
                 </Pressable>
@@ -204,6 +210,11 @@ export default function AccountsScreen() {
                     />
                 }
             />
+            {__DEV__ && (
+                <Link href='/debug' style={styles.debugLink}>
+                    <ThemedText type='linkPrimary'>Ladění</ThemedText>
+                </Link>
+            )}
             <Pressable
                 onPress={() => router.push("/login")}
                 disabled={busy}
@@ -302,6 +313,10 @@ const styles = StyleSheet.create({
     empty: {
         textAlign: "center",
         marginTop: Spacing.six,
+    },
+    debugLink: {
+        alignSelf: "center",
+        marginBottom: Spacing.three,
     },
     add: {
         marginHorizontal: Spacing.three,

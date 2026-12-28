@@ -1,66 +1,22 @@
-import { Alert, Button, StyleSheet } from "react-native";
-
-import { runCheck, todayLocal } from "@/background/checkTask";
-import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
-import { simulateChangeInCache } from "@/debug/simulateChange";
-import { sendNotices } from "@/notifications/notifier";
 import { listAccounts } from "@/storage/accountList";
-import { Link } from "expo-router";
+import { Redirect, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 
 export default function HomeScreen() {
-    async function simulateChange() {
-        const [account] = await listAccounts();
-        if (!account) {
-            Alert.alert("Žádný účet");
-            return;
-        }
-        const result = await simulateChangeInCache(account.id, todayLocal());
-        Alert.alert(
-            "Simulace",
-            result ?? "Není co upravit, nejdřív spusť kontrolu.",
-        );
-    }
-    return (
-        <ThemedView style={styles.container}>
-            <ThemedText type='title'>BakaWatch</ThemedText>
-            <ThemedText themeColor='textSecondary'>
-                Rozvrh zatím není připojen.
-            </ThemedText>
-            <Button
-                title='Test oznámení'
-                onPress={() =>
-                    sendNotices([{ title: "Test", body: "Oznámení funguje" }])
-                }
-            />
-            <Button
-                title='Spustit kontrolu'
-                onPress={async () => console.log(await runCheck())}
-            />
-            <Link href='/login'>
-                <ThemedText type='linkPrimary'>Přidat účet</ThemedText>
-            </Link>
-            <Button
-                title='Simulovat změnu'
-                onPress={async () => await simulateChange()}
-            />
-            <Link href='/timetable'>
-                <ThemedText type='linkPrimary'>Rozvrh</ThemedText>
-            </Link>
+    const [hasAccounts, setHasAccounts] = useState<boolean | null>(null); // null = ještě nevím
 
-            <Link href='/accounts'>
-                <ThemedText type='linkPrimary'>Seznam účtů</ThemedText>
-            </Link>
-        </ThemedView>
+    const load = useCallback(async () => {
+        const list = await listAccounts();
+        setHasAccounts(list.length > 0);
+    }, []);
+
+    useFocusEffect(
+        useCallback(() => {
+            load();
+        }, [load]),
     );
-}
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 8,
-        padding: 24,
-    },
-});
+    if (hasAccounts === false) return <Redirect href='/login' />;
+    if (hasAccounts === true) return <Redirect href='/timetable' />;
+    return null;
+}
