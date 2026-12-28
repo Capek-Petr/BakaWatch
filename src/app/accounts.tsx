@@ -8,21 +8,34 @@
  * protože účet už mohl ze seznamu zmizet. Během mazání jsou tlačítka
  * vypnutá.
  *
+ * Ikona u účtu otevře dialog pro vlastní jméno (InputDialog). Text se
+ * upraví přes normalizeDisplayName, prázdný vrátí přihlašovací jméno.
+ *
  * "Přidat účet" otevře přihlášení, nový účet se tam rovnou vybere.
  */
 
-import { accountDisplayName } from "@/services/accountName";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { InputDialog } from "@/components/input-dialog";
 import { ThemedText } from "@/components/themed-text";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
+import {
+    accountDisplayName,
+    MAX_DISPLAY_NAME_LENGTH,
+    normalizeDisplayName,
+} from "@/services/accountName";
 import {
     deleteAccountCompletely,
     getSelectedAccount,
     selectAccount,
 } from "@/services/accounts";
-import { AccountMeta, listAccounts } from "@/storage/accountList";
+import {
+    AccountMeta,
+    listAccounts,
+    renameAccount,
+} from "@/storage/accountList";
 import { router, useFocusEffect } from "expo-router";
+import { UserPen } from "lucide-react-native";
 import { useCallback, useState } from "react";
 import {
     Alert,
@@ -42,6 +55,7 @@ export default function AccountsScreen() {
     const [busy, setBusy] = useState<boolean>(false);
     const [refreshing, setRefreshing] = useState<boolean>(false);
     const [toDelete, setToDelete] = useState<AccountMeta | null>(null);
+    const [toRename, setToRename] = useState<AccountMeta | null>(null);
 
     const load = useCallback(async () => {
         setBusy(true);
@@ -78,6 +92,21 @@ export default function AccountsScreen() {
         }
     }
 
+    async function rename(text: string, account: AccountMeta) {
+        setBusy(true);
+        try {
+            await renameAccount(account.id, normalizeDisplayName(text));
+        } catch {
+            Alert.alert(
+                "Účet se nepodařilo přejmenovat",
+                "Zkus to prosím znovu.",
+            );
+        } finally {
+            await load();
+            setBusy(false);
+        }
+    }
+
     function accountRow(account: AccountMeta) {
         const selected = account.id === selectedId;
         return (
@@ -98,7 +127,9 @@ export default function AccountsScreen() {
                 ]}
             >
                 <View style={styles.info}>
-                    <ThemedText type='smallBold'>{accountDisplayName(account)}</ThemedText>
+                    <ThemedText type='smallBold'>
+                        {accountDisplayName(account)}
+                    </ThemedText>
                     <ThemedText type='small' themeColor='textSecondary'>
                         {/* s vlastním jménem ukáže i přihlašovací jméno */}
                         {account.displayName
@@ -111,6 +142,17 @@ export default function AccountsScreen() {
                         </ThemedText>
                     )}
                 </View>
+                <Pressable
+                    onPress={() => setToRename(account)}
+                    disabled={busy}
+                    hitSlop={Spacing.two} // větší plocha pro klepnutí
+                    style={({ pressed }) => [
+                        styles.rename,
+                        pressed && styles.dimmed,
+                    ]}
+                >
+                    <UserPen size={20} color={theme.textSecondary} />
+                </Pressable>
                 <Pressable
                     onPress={() => confirmDelete(account)}
                     disabled={busy}
@@ -193,6 +235,24 @@ export default function AccountsScreen() {
                     if (acc) remove(acc);
                 }}
             />
+
+            {toRename !== null && (
+                <InputDialog
+                    visible
+                    initialValue={toRename.displayName ?? ""}
+                    title='Přejmenovat účet'
+                    message='Prázdné jméno vrátí původní.'
+                    inputPlaceholder={toRename.username}
+                    maxLength={MAX_DISPLAY_NAME_LENGTH}
+                    confirmLabel='Uložit'
+                    onConfirm={(text: string) => {
+                        const acc = toRename;
+                        setToRename(null);
+                        if (acc) rename(text, acc);
+                    }}
+                    onCancel={() => setToRename(null)}
+                />
+            )}
         </View>
     );
 }
@@ -229,6 +289,9 @@ const styles = StyleSheet.create({
     selected: {
         color: ACCENT,
         marginTop: Spacing.one,
+    },
+    rename: {
+        padding: Spacing.one, // ikona je menší než text, plochu dorovná hitSlop
     },
     delete: {
         paddingHorizontal: Spacing.two,
