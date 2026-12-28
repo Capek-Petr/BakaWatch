@@ -35,7 +35,7 @@ import {
     renameAccount,
 } from "@/storage/accountList";
 import { router, useFocusEffect } from "expo-router";
-import { UserPen } from "lucide-react-native";
+import { Trash2, UserPen } from "lucide-react-native";
 import { useCallback, useState } from "react";
 import {
     Alert,
@@ -162,9 +162,7 @@ export default function AccountsScreen() {
                         pressed && styles.dimmed,
                     ]}
                 >
-                    <ThemedText type='smallBold' style={styles.deleteText}>
-                        Smazat
-                    </ThemedText>
+                    <Trash2 size={20} color={DANGER} />
                 </Pressable>
             </Pressable>
         );
@@ -259,6 +257,8 @@ export default function AccountsScreen() {
 
 // stejná modrá jako odkazy a tlačítko v login.tsx
 const ACCENT = "#3c87f7";
+// stejná červená jako chyby v login.tsx a tlačítko Smazat v dialogu
+const DANGER = "#e5484d";
 
 const styles = StyleSheet.create({
     screen: {
@@ -294,11 +294,7 @@ const styles = StyleSheet.create({
         padding: Spacing.one, // ikona je menší než text, plochu dorovná hitSlop
     },
     delete: {
-        paddingHorizontal: Spacing.two,
-        paddingVertical: Spacing.one,
-    },
-    deleteText: {
-        color: "#e5484d", // stejná červená jako chyby v login.tsx
+        padding: Spacing.one, // stejně jako rename, ikony jsou zarovnané
     },
     dimmed: {
         opacity: 0.5,
